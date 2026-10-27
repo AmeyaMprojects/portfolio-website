@@ -84,8 +84,8 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.12 }}
         >
-          I build multi-agent LLM systems and quantitative tools, and I audit
-          them against NIST CSF and ISO 27001. Computer Science (Data Science) at
+          I build backend and distributed systems — payment networks, LLM agent
+          pipelines, and quantitative engines. Computer Science (Data Science) at
           Manipal Institute of Technology, Bengaluru.
         </motion.p>
 
