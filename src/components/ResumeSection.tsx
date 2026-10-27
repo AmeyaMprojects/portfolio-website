@@ -21,24 +21,32 @@ interface TimelineItemProps {
 /** Reverse chronological: the most recent thing is what people came to read. */
 const timelineData: TimelineItemProps[] = [
   {
-    title: "Chair, IEEE Computational Intelligence Society",
-    subtitle: "MIT Bengaluru Student Chapter",
-    location: "Bengaluru, India",
-    date: "Aug 2025 — Aug",
+    title: "Software Engineering Intern",
+    subtitle: "Mastek Ltd.",
+    location: "Mumbai, India",
+    date: "Jun — Jul 2026",
     description: [
-      "Lead a 15+ member student technical chapter, setting strategy and overseeing execution of workshops and technical sessions on AI and cybersecurity for 200+ attendees.",
-      "Own budget planning, cross-team coordination, and stakeholder communication for chapter initiatives.",
+      "Designed and built a production-grade evaluation pipeline for a large-scale AI retrieval service, testing embedding strategies and hybrid search architectures to improve matching accuracy on a real, high-volume support dataset.",
+      "Architected service-oriented LLM agent pipelines in LangChain and LangGraph, including a production three-stage flow (research, draft, edit), applying OOP principles so each component is isolated and independently testable.",
     ],
   },
   {
-    title: "Intern",
+    title: "Chair, IEEE Computational Intelligence Society",
+    subtitle: "MIT Bengaluru Student Chapter",
+    location: "Bengaluru, India",
+    date: "Sep 2025 — Sep 2026",
+    description: [
+      "Led a 15+ member technical chapter, running AI and cybersecurity workshops for 200+ students and growing membership by 40%.",
+      "Owned planning, budgeting, and cross-team coordination for chapter initiatives.",
+    ],
+  },
+  {
+    title: "Cybersecurity Intern",
     subtitle: "Mastek Ltd.",
     location: "Mumbai, India",
-    date: "Jun — Aug 2025 · Jun — Jul 2026",
+    date: "Jun — Aug 2025",
     description: [
-      "Worked on a production-grade evaluation pipeline for an AI incident-resolution system, benchmarking embedding strategies and Azure AI Search hybrid retrieval to improve similar-incident matching quality on real support data.",
-      "Developed multi-node LLM agents using LangChain and LangGraph, including a production blog-writing agent orchestrating a three-node pipeline (research, draft, edit).",
-      "Conducted an end-to-end security assessment of a production web application against NIST CSF and ISO 27001, designing standardised audit checklists later adopted across multiple engagements.",
+      "Conducted an end-to-end security assessment of a production web application against NIST CSF and ISO 27001, designing standardised audit checklists adopted across multiple client engagements.",
     ],
   },
   {
@@ -48,8 +56,8 @@ const timelineData: TimelineItemProps[] = [
     date: "Expected May 2028",
     description: [],
     meta: [
-      "CGPA 8.4 / 10",
-      "Coursework: Data Structures & Algorithms, Probability & Statistics, Object-Oriented Programming, Discrete Mathematics",
+      "CGPA 8.47 / 10",
+      "Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks, Distributed Systems",
     ],
   },
 ];

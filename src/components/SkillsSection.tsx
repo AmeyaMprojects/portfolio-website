@@ -3,24 +3,25 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  BarChart3,
+  Binary,
   Braces,
   Boxes,
   Cloud,
   Code,
+  Coffee,
   Container,
+  Cpu,
   Database,
-  FileSearch,
   GitBranch,
-  LineChart,
+  HardDrive,
+  Layers,
   Network,
+  Repeat,
   Server,
-  Shield,
-  ShieldAlert,
-  Sigma,
-  Table2,
   Terminal,
-  TrendingUp,
+  Waypoints,
+  Workflow,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/apple/Reveal";
@@ -33,32 +34,38 @@ type Skill = { name: string; icon: LucideIcon };
 /** Grouped the way the résumé groups them, so the two documents agree. */
 const skills: Record<string, Skill[]> = {
   Languages: [
+    { name: "Java", icon: Coffee },
+    { name: "Go", icon: Zap },
     { name: "Python", icon: Code },
+    { name: "C++", icon: Terminal },
     { name: "JavaScript", icon: Braces },
     { name: "SQL", icon: Database },
-    { name: "C++", icon: Terminal },
   ],
-  "Quantitative & ML": [
-    { name: "Scikit-learn", icon: Sigma },
-    { name: "Pandas", icon: Table2 },
-    { name: "NumPy", icon: BarChart3 },
-    { name: "XGBoost", icon: TrendingUp },
-    { name: "Regression modelling", icon: LineChart },
-    { name: "Statistical analysis", icon: Sigma },
+  "Backend & messaging": [
+    { name: "Microservices", icon: Boxes },
+    { name: "REST APIs", icon: Network },
+    { name: "Kafka", icon: Workflow },
+    { name: "FastAPI", icon: Server },
+    { name: "Node.js / Express", icon: Server },
   ],
-  "Frameworks & tools": [
-    { name: "React", icon: Boxes },
-    { name: "Node.js", icon: Server },
-    { name: "FastAPI", icon: Network },
+  Databases: [
+    { name: "PostgreSQL", icon: Database },
+    { name: "Redis", icon: HardDrive },
+    { name: "MongoDB", icon: Layers },
+  ],
+  "Cloud & tools": [
     { name: "AWS", icon: Cloud },
+    { name: "Docker", icon: Container },
     { name: "Git", icon: GitBranch },
-    { name: "LangChain / LangGraph", icon: Container },
+    { name: "Linux", icon: Cpu },
+    { name: "Bash", icon: Terminal },
   ],
-  "Risk & compliance": [
-    { name: "NIST CSF", icon: Shield },
-    { name: "ISO 27001", icon: Shield },
-    { name: "Threat modelling", icon: ShieldAlert },
-    { name: "Security audits", icon: FileSearch },
+  "CS fundamentals": [
+    { name: "Data structures & algorithms", icon: Binary },
+    { name: "Object-oriented programming", icon: Braces },
+    { name: "Distributed systems", icon: Waypoints },
+    { name: "System design", icon: Layers },
+    { name: "Concurrency", icon: Repeat },
   ],
 };
 
@@ -76,9 +83,9 @@ const SkillsSection = () => {
       id="skills"
       eyebrow="Skills"
       title="What I work with"
-      description="The stack I reach for, and the frameworks I audit against."
+      description="The languages, infrastructure, and fundamentals I build on."
     >
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {Object.entries(skills).map(([category, skillList], index) => (
           <Reveal key={category} delay={index * 0.05} className="h-full">
             <SurfaceCard interactive className="h-full p-6">

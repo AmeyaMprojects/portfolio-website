@@ -18,31 +18,29 @@ interface ProjectProps {
 
 const projects: ProjectProps[] = [
   {
-    title: "Multi-Market Swing Trading Screener",
+    title: "CardSwitch",
     description:
-      "An automated multi-factor screening engine for cross-market equity analysis. Combines volatility-adjusted pricing, momentum indicators, and a probabilistic scoring matrix to surface mean-reversion and trend-continuation setups. Risk is ATR-anchored — volatility-based stops and multi-tiered profit targets instead of static percentages — with a minimum risk-to-reward threshold enforced before any candidate validates.",
-    technologies: ["Python", "FastAPI", "AWS", "Quantitative Modeling"],
+      "A six-service card payments network — gateway, authorization switch, issuer simulator, tokenization vault, ledger, settlement — with BIN-based routing, timeouts, retries, circuit breaking, and automatic reversals on issuer failure. Charging is idempotent over a double-entry PostgreSQL ledger: chaos-tested against issuer crashes, network delay, and duplicates with zero duplicate charges across 500 concurrent retries, and load-tested with k6 at 100 req/s, p99 under 550 ms on a single laptop. PANs are tokenized with AES-GCM at rest, and Kafka-driven settlement batches reconcile against the ledger.",
+    technologies: ["Java", "Go", "Kafka", "PostgreSQL", "Redis", "Docker"],
+    githubLink: "https://github.com/AmeyaMprojects/cardswitch",
+  },
+  {
+    title: "Multi-Market Quantitative Screening Engine",
+    description:
+      "A modular backend service that decouples data ingestion, computation, and presentation, so each stage of the screening pipeline scales and configures independently. One core engine is exposed through two access patterns — a REST API on AWS and a CLI — and a rules-and-scoring engine evaluates multi-factor signals against an adaptive, volatility-anchored risk model instead of static thresholds.",
+    technologies: ["Python", "FastAPI", "REST APIs", "AWS"],
     imageUrl: "/swing-screener.jpg",
     githubLink: "https://github.com/AmeyaMprojects/swing-screener",
     liveDemoLink: "https://s501e59h91.execute-api.ap-south-1.amazonaws.com",
   },
   {
-    title: "Indian IPO Analyzer",
+    title: "NBA Trade Machine",
     description:
-      "A multi-agent financial pipeline orchestrating five specialist agents — fundamentals, valuation, sentiment, risk profiling, synthesis — over live IPO data. Financial ratios (P/E, P/B, ROE, ROCE, debt/equity, CAGR) are computed deterministically and unit-tested, with LLM output confined to explanation, so every number in a report is independently verifiable and traceable to source.",
-    technologies: ["Python", "LangGraph", "Gemini", "Web Scraping"],
-    imageUrl: "/ipo-analyzer.jpg",
-    githubLink: "https://github.com/AmeyaMprojects/ipo_analyzer",
-    liveDemoLink: "https://ipoanalyzer.streamlit.app/",
-  },
-  {
-    title: "NBA Contract Analyzer",
-    description:
-      "An end-to-end pipeline modelling real 2023 CBA mechanics — rookie scale, max tiers, supermax, Bird rights, the luxury-tax apron — to value contracts against on-court performance rather than raw salary. A ridge-regression market-value model over player-season statistics quantifies surplus and deficit as a share of the salary cap across 101 players and 30 teams.",
-    technologies: ["Python", "Pandas", "Ridge Regression", "Web Scraping"],
-    imageUrl: "/nba-contract-analyzer.jpg",
+      "A full-stack trade validator and game over a 403-player dataset: a client-side rules engine plus an Express/MongoDB REST API, fault-tolerant by degrading to full local play when the API is down. Validation — salary-matching bands, apron restrictions — is written as pure, environment-agnostic functions shared verbatim between browser and server, so business rules have a single source of truth.",
+    technologies: ["JavaScript", "Node.js / Express", "MongoDB", "Python"],
+    imageUrl: "/nba-trade-machine.jpg",
     githubLink: "https://github.com/AmeyaMprojects/Nba-Contract-Analyzer",
-    liveDemoLink: "https://ameyamprojects.github.io/Nba-Contract-Analyzer/",
+    liveDemoLink: "https://nba-contract-analyzer.vercel.app/game.html",
   },
 ];
 
@@ -105,7 +103,7 @@ const ProjectsSection = () => {
       id="projects"
       eyebrow="Work"
       title="Things I've built"
-      description="Agent pipelines and quantitative tools, built end to end — data ingestion through to the interface."
+      description="Payment rails, backend services, and full-stack apps, built end to end — from the ledger to the interface."
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, index) => (
