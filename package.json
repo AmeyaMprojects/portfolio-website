@@ -5,15 +5,12 @@
   "type": "module",
   "scripts": {
     "postinstall": "node scripts/postinstall.mjs",
-    "predev": "node scripts/fetch-publications.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/fetch-publications.mjs",
     "build": "vite build",
     "postbuild": "node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "fetch:publications": "node scripts/fetch-publications.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

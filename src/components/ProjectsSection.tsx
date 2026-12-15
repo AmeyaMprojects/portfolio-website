@@ -11,6 +11,8 @@ interface ProjectProps {
   title: string;
   description: string;
   technologies: string[];
+  /** Hard numbers, pulled out of the prose so a skim still catches them. */
+  highlights?: string[];
   imageUrl?: string;
   githubLink: string;
   liveDemoLink?: string;
@@ -20,8 +22,14 @@ const projects: ProjectProps[] = [
   {
     title: "CardSwitch",
     description:
-      "A six-service card payments network — gateway, authorization switch, issuer simulator, tokenization vault, ledger, settlement — with BIN-based routing, timeouts, retries, circuit breaking, and automatic reversals on issuer failure. Charging is idempotent over a double-entry PostgreSQL ledger: chaos-tested against issuer crashes, network delay, and duplicates with zero duplicate charges across 500 concurrent retries, and load-tested with k6 at 100 req/s, p99 under 550 ms on a single laptop. PANs are tokenized with AES-GCM at rest, and Kafka-driven settlement batches reconcile against the ledger.",
+      "A six-service card payments network with BIN routing, retries, circuit breaking, and automatic reversals when an issuer fails. Idempotent charging over a double-entry ledger, AES-GCM tokenized card numbers, and Kafka settlement reconciled to the cent.",
     technologies: ["Java", "Go", "Kafka", "PostgreSQL", "Redis", "Docker"],
+    highlights: [
+      "0 double charges under 500 retries",
+      "p99 < 550 ms at 100 req/s",
+      "6 services, chaos-tested",
+    ],
+    imageUrl: "/cardswitch-architecture.svg",
     githubLink: "https://github.com/AmeyaMprojects/cardswitch",
   },
   {
@@ -48,6 +56,7 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
   title,
   description,
   technologies,
+  highlights,
   imageUrl,
   githubLink,
   liveDemoLink,
@@ -70,6 +79,18 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="type-headline text-balance text-foreground">{title}</h3>
+        {highlights && (
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="rounded-full bg-blue/10 px-2.5 py-1 text-[0.75rem] font-medium leading-none text-blue"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="type-body mt-2.5 flex-1 text-muted-foreground">{description}</p>
 
         {/* Technologies are metadata, not actions — they read as quiet text

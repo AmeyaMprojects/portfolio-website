@@ -8,12 +8,11 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/** Names describe what's actually there — "Writing", not "Blog"; "Work", not "Home". */
+/** Names describe what's actually there — "Work", not "Home". */
 const navItems = [
   { name: "Intro", href: "home" },
   { name: "Journey", href: "resume" },
   { name: "Work", href: "projects" },
-  { name: "Writing", href: "publications" },
   { name: "Skills", href: "skills" },
   { name: "Contact", href: "contact" },
 ];
