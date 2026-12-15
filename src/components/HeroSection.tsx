@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { spring } from "@/lib/motion";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
 
@@ -20,19 +21,13 @@ const socials = [
 /**
  * Hero.
  *
- * One idea, stated large. The ambient field behind it is the only decorative
- * element on the page and it is deliberately low-contrast and slow — it sets
- * a mood without asking to be looked at. Everything else is type.
+ * One idea, stated large, over an animated ribbon field. The field paints its
+ * own near-black backdrop, so the hero always renders in the dark palette
+ * (the `dark` class scopes the theme tokens to this section) regardless of
+ * the site-wide theme.
  */
 const HeroSection = () => {
   const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-
-  /* Gentle parallax: the backdrop lags the content slightly, which reads as
-     depth. Disabled entirely under reduced motion — a full-viewport moving
-     background is exactly what that setting exists to suppress. */
-  const fieldY = useTransform(scrollY, [0, 600], [0, 90]);
-  const fieldOpacity = useTransform(scrollY, [0, 500], [1, 0.25]);
 
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({
@@ -42,15 +37,19 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pb-24 pt-32"
+      className="dark relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#05070f] px-6 pb-24 pt-32"
     >
-      <motion.div
-        className="pointer-events-none absolute inset-0"
-        style={reduceMotion ? undefined : { y: fieldY, opacity: fieldOpacity }}
+      {/* Not pointer-events-none: the embed follows the cursor. Content sits
+          above it at z-10, so buttons and links still take the clicks. */}
+      <div className="absolute inset-0" aria-hidden>
+        <AnimatedBackground />
+      </div>
+      {/* Soft scrim behind the copy: the ribbon passes straight through the
+          headline band and would otherwise wash out the grey lead text. */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_34%_at_50%_45%,rgba(5,7,15,0.78),transparent)] sm:bg-[radial-gradient(ellipse_42%_38%_at_50%_52%,rgba(5,7,15,0.72),transparent)]"
         aria-hidden
-      >
-        <div className="ambient-field" />
-      </motion.div>
+      />
 
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center text-center">
         <motion.div
@@ -69,6 +68,18 @@ const HeroSection = () => {
           />
         </motion.div>
 
+        {/* What I'm after, stated before anything else: a recruiter scanning
+            for fit shouldn't have to reach the contact form to find out. */}
+        <motion.p
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 text-[0.8125rem] font-medium text-foreground backdrop-blur"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.03 }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+          Seeking software engineering internships · Summer 2027
+        </motion.p>
+
         <motion.h1
           className="type-display text-foreground"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
@@ -85,8 +96,8 @@ const HeroSection = () => {
           transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.12 }}
         >
           I build backend and distributed systems — payment networks, LLM agent
-          pipelines, and quantitative engines. Computer Science (Data Science) at
-          Manipal Institute of Technology, Bengaluru.
+          pipelines, and quantitative engines. Third-year Computer Science (Data
+          Science) at Manipal Institute of Technology, Bengaluru · Class of 2028.
         </motion.p>
 
         <motion.div

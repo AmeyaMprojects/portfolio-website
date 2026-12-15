@@ -99,7 +99,7 @@ const ContactSection = () => {
       id="contact"
       eyebrow="Contact"
       title="Get in touch"
-      description="Open to collaborations, project work, or just a conversation."
+      description="Looking for software engineering internships for Summer 2027. Email is the fastest way to reach me."
       tone="raised"
     >
       <div className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
