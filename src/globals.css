@@ -323,7 +323,6 @@
       radial-gradient(38% 34% at 78% 22%, hsl(258 90% 62% / 0.13), transparent 70%),
       radial-gradient(46% 42% at 60% 82%, hsl(190 90% 55% / 0.11), transparent 70%);
     filter: blur(48px);
-    animation: ambient-drift 44s ease-in-out infinite alternate;
   }
 
   .dark .ambient-field {
@@ -331,17 +330,6 @@
       radial-gradient(42% 38% at 22% 28%, hsl(211 100% 55% / 0.22), transparent 70%),
       radial-gradient(38% 34% at 78% 22%, hsl(258 90% 62% / 0.18), transparent 70%),
       radial-gradient(46% 42% at 60% 82%, hsl(190 90% 55% / 0.14), transparent 70%);
-  }
-
-  /* One cycle per 44s, not per 5s. Slow oscillation near 0.2 Hz is the range
-     that triggers motion discomfort — this sits far below it. */
-  @keyframes ambient-drift {
-    from {
-      transform: translate3d(-2%, -1%, 0) scale(1);
-    }
-    to {
-      transform: translate3d(2%, 1.5%, 0) scale(1.06);
-    }
   }
 
   /* ==========================================================================
@@ -379,10 +367,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 160ms !important; /* keep opacity/colour cues */
-  }
-
-  .ambient-field {
-    animation: none;
   }
 
   /* Press feedback survives as opacity — non-vestibular, still causal. */

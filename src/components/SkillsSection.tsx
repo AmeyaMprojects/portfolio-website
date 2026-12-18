@@ -28,7 +28,8 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/apple/Reveal";
 import { Section } from "@/components/apple/Section";
-import { SurfaceCard } from "@/components/apple/SurfaceCard";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { spring, staggerContainer, revealVariants, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,6 @@ type Group = {
   layout: Layout;
   /** Grid placement at lg, where the six-column bento kicks in. */
   span: string;
-  accent?: boolean;
 };
 
 /** Grouped the way the résumé groups them, so the two documents agree. */
@@ -70,7 +70,6 @@ const groups: Group[] = [
     title: "AI & LLM systems",
     layout: "row",
     span: "lg:col-span-4",
-    accent: true,
     skills: [
       { name: "LangChain", icon: Link2 },
       { name: "LangGraph", icon: Workflow },
@@ -161,20 +160,22 @@ const SkillsSection = () => {
       eyebrow="Skills"
       title="What I work with"
       description="The languages, infrastructure, and fundamentals I build on."
+      className="relative isolate overflow-hidden"
     >
+      <GlassBackdrop variant="a" />
       <div className="grid grid-flow-row-dense grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
-        {groups.map(({ title, skills, layout, span, accent }, index) => (
+        {groups.map(({ title, skills, layout, span }, index) => (
           <Reveal
             key={title}
             delay={index * 0.05}
             className={cn("h-full", span, layout === "row" && "sm:col-span-2")}
           >
-            <SurfaceCard
-              interactive
+            {/* Plain classes after the glass's own: they are what shows before
+                the first frame draws, and the permanent look without WebGL2. */}
+            <GlassCard
               className={cn(
-                "relative h-full overflow-hidden p-6",
+                "h-full rounded-card border border-border/70 bg-white/80 p-6 backdrop-blur-sm dark:bg-[#282828]/70",
                 layout === "feature" && "lg:p-8",
-                accent && "bg-gradient-to-br from-blue/10 via-transparent to-transparent",
               )}
             >
               <h3 className="type-caption mb-5 text-subtle">{title}</h3>
@@ -202,7 +203,7 @@ const SkillsSection = () => {
                   </motion.li>
                 ))}
               </motion.ul>
-            </SurfaceCard>
+            </GlassCard>
           </Reveal>
         ))}
       </div>

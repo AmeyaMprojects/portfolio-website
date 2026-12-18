@@ -3,8 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { spring } from "@/lib/motion";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
 
@@ -21,10 +20,9 @@ const socials = [
 /**
  * Hero.
  *
- * One idea, stated large, over an animated ribbon field. The field paints its
- * own near-black backdrop, so the hero always renders in the dark palette
- * (the `dark` class scopes the theme tokens to this section) regardless of
- * the site-wide theme.
+ * One idea, stated large, over a still field of soft colour. Nothing behind
+ * it moves: the field is there for the glass buttons to bend, not to be
+ * watched. Everything else is type.
  */
 const HeroSection = () => {
   const reduceMotion = useReducedMotion();
@@ -37,19 +35,11 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="dark relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#05070f] px-6 pb-24 pt-32"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pb-24 pt-32"
     >
-      {/* Not pointer-events-none: the embed follows the cursor. Content sits
-          above it at z-10, so buttons and links still take the clicks. */}
-      <div className="absolute inset-0" aria-hidden>
-        <AnimatedBackground />
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="ambient-field" />
       </div>
-      {/* Soft scrim behind the copy: the ribbon passes straight through the
-          headline band and would otherwise wash out the grey lead text. */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_34%_at_50%_45%,rgba(5,7,15,0.78),transparent)] sm:bg-[radial-gradient(ellipse_42%_38%_at_50%_52%,rgba(5,7,15,0.72),transparent)]"
-        aria-hidden
-      />
 
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center text-center">
         <motion.div
@@ -106,21 +96,27 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.18 }}
         >
-          <Button size="lg" onClick={() => scrollTo("projects")}>
+          {/* The primary action is the one tinted pane; the others are clear
+              glass, so the hierarchy survives the material. */}
+          <GlassButton
+            size="lg"
+            material="tinted"
+            className="bg-blue text-white"
+            onClick={() => scrollTo("projects")}
+          >
             View work
-          </Button>
+          </GlassButton>
           {/* Downloading a file is a different kind of act from navigating, so
               it reads as a quieter, secondary control rather than a third
               equally-weighted call to action. */}
-          <Button asChild size="lg" variant="secondary">
+          <GlassButton asChild size="lg" icon={<Download />} iconPosition="start">
             <a href={RESUME_FILE} download={RESUME_DOWNLOAD_NAME}>
-              <Download className="h-4 w-4" />
               Résumé
             </a>
-          </Button>
-          <Button size="lg" variant="ghost" onClick={() => scrollTo("contact")}>
+          </GlassButton>
+          <GlassButton size="lg" onClick={() => scrollTo("contact")}>
             Get in touch
-          </Button>
+          </GlassButton>
         </motion.div>
 
         <motion.div

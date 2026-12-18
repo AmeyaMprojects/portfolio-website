@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Reveal } from "@/components/apple/Reveal";
 import { Section } from "@/components/apple/Section";
-import { SurfaceCard } from "@/components/apple/SurfaceCard";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { spring } from "@/lib/motion";
 import { showError } from "@/utils/toast";
 
@@ -101,10 +102,12 @@ const ContactSection = () => {
       title="Get in touch"
       description="Looking for software engineering internships for Summer 2027. Email is the fastest way to reach me."
       tone="raised"
+      className="relative isolate overflow-hidden"
     >
+      <GlassBackdrop variant="b" />
       <div className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <Reveal>
-          <SurfaceCard className="h-full p-6 sm:p-7">
+          <GlassCard className="h-full rounded-card border border-border/70 bg-white/80 p-6 backdrop-blur-sm dark:bg-[#282828]/70 sm:p-7">
             <h3 className="type-headline text-foreground">Details</h3>
             <ul className="mt-5 space-y-4">
               {details.map(({ icon: Icon, label, href }) => (
@@ -132,11 +135,11 @@ const ContactSection = () => {
               I read everything that comes through here and usually reply within a
               couple of days. For anything time-sensitive, email is fastest.
             </p>
-          </SurfaceCard>
+          </GlassCard>
         </Reveal>
 
         <Reveal delay={0.06}>
-          <SurfaceCard className="h-full p-6 sm:p-7">
+          <GlassCard className="h-full rounded-card border border-border/70 bg-white/80 p-6 backdrop-blur-sm dark:bg-[#282828]/70 sm:p-7">
             <AnimatePresence mode="wait" initial={false}>
               {sent ? (
                 <motion.div
@@ -243,7 +246,7 @@ const ContactSection = () => {
                 </motion.div>
               )}
             </AnimatePresence>
-          </SurfaceCard>
+          </GlassCard>
         </Reveal>
       </div>
     </Section>
