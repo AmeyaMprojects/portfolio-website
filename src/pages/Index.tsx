@@ -5,6 +5,7 @@ import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { StackSections } from "@/components/ScrollTransitions";
 
 /**
  * Section order alternates tone (base / raised) so neighbouring bands
@@ -21,11 +22,14 @@ const Index = () => {
       </a>
       <Navbar />
       <main>
-        <HeroSection />
-        <ResumeSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ContactSection />
+        {/* Each section pins and the next slides up over it (scroll-linked). */}
+        <StackSections>
+          <HeroSection />
+          <ResumeSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <ContactSection />
+        </StackSections>
       </main>
       <Footer />
     </div>

@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { spring } from "@/lib/motion";
+import { scrollToSection, sectionAnchor } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 /** Names describe what's actually there — "Work", not "Home". */
@@ -35,25 +36,34 @@ const Navbar = () => {
 
   React.useEffect(() => setMounted(true), []);
 
-  /* Scroll spy. rootMargin biases the trigger line toward the upper third of
-     the viewport so the highlight changes when a section *reads* as current,
-     not when its first pixel appears. */
+  /* Scroll spy. Sections stay pinned on screen while the next one covers
+     them, so their own boxes can't say which is current; each section's
+     in-flow anchor can. The current one is the last whose anchor has passed
+     a line 40% down the viewport, so the highlight changes when a section
+     *reads* as current, not when its first pixel appears. */
   React.useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] },
-    );
-
-    navItems.forEach(({ href }) => {
-      const el = document.getElementById(href);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      let current = navItems[0].href;
+      for (const { href } of navItems) {
+        const anchor = sectionAnchor(href);
+        if (anchor && anchor.getBoundingClientRect().top <= line) current = href;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   React.useEffect(() => {
@@ -64,9 +74,7 @@ const Navbar = () => {
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
+    scrollToSection(id, !reduceMotion);
     setIsOpen(false);
   };
 
@@ -77,16 +85,9 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Scroll edge: content dissolves as it passes under the toolbar instead
-          of colliding with a hard divider. */}
-      <div
-        className={cn(
-          "scroll-edge transition-opacity duration-300 ease-apple",
-          scrolled ? "opacity-100" : "opacity-0",
-        )}
-        aria-hidden
-      />
-
+      {/* No full-width scroll edge here: sections stack and dim under one
+          another, and a band in the page colour would sit undimmed on top.
+          The toolbar's own material blurs what passes under it. */}
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
         <nav
           className={cn(

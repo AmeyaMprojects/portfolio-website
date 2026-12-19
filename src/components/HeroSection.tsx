@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { spring } from "@/lib/motion";
+import { scrollToSection } from "@/lib/sections";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
 
 const socials = [
@@ -27,10 +28,7 @@ const socials = [
 const HeroSection = () => {
   const reduceMotion = useReducedMotion();
 
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
+  const scrollTo = (id: string) => scrollToSection(id, !reduceMotion);
 
   return (
     <section
