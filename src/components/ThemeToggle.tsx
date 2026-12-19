@@ -23,11 +23,65 @@ export function ThemeToggle() {
 
   const isDark = mounted && resolvedTheme === "dark";
 
-  const toggle = () => {
-    const root = document.documentElement;
-    root.classList.add("theme-transition");
-    window.setTimeout(() => root.classList.remove("theme-transition"), 360);
-    setTheme(isDark ? "light" : "dark");
+  const sweeping = React.useRef(false);
+
+  /* A soft gradient sweeps from the current theme's colour to the next one's
+     and the switch happens behind it. Reduced motion (or a click mid-sweep)
+     keeps the plain eased colour change. */
+  const toggle = async () => {
+    const next = isDark ? "light" : "dark";
+    if (reduceMotion || sweeping.current) {
+      const root = document.documentElement;
+      root.classList.add("theme-transition");
+      window.setTimeout(() => root.classList.remove("theme-transition"), 360);
+      setTheme(next);
+      return;
+    }
+    sweeping.current = true;
+    const [from, to] = next === "dark" ? ["#fff", "#000"] : ["#000", "#fff"];
+    const ov = document.createElement("div");
+    ov.setAttribute("aria-hidden", "true");
+    ov.setAttribute("data-glass-skip", ""); // keep it out of glass snapshots
+    Object.assign(ov.style, {
+      position: "fixed",
+      inset: "0",
+      zIndex: "100",
+      pointerEvents: "none",
+      background: `linear-gradient(115deg,${from} 0 34%,${to} 66% 100%)`,
+      backgroundSize: "300% 100%",
+    });
+    document.body.appendChild(ov);
+    const run = (frames: Keyframe[], duration: number, easing: string) =>
+      ov.animate(frames, { duration, easing, fill: "forwards" }).finished;
+    try {
+      await run(
+        [
+          { opacity: 0, backgroundPosition: "0% 0" },
+          { opacity: 1, backgroundPosition: "0% 0" },
+        ],
+        260,
+        "ease-out",
+      );
+      await run(
+        [{ backgroundPosition: "0% 0" }, { backgroundPosition: "100% 0" }],
+        420,
+        "cubic-bezier(.65,0,.35,1)",
+      );
+      setTheme(next);
+      // Let the page repaint in the new theme before uncovering it.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await run(
+        [
+          { opacity: 1, backgroundPosition: "100% 0" },
+          { opacity: 0, backgroundPosition: "100% 0" },
+        ],
+        380,
+        "ease-in-out",
+      );
+    } finally {
+      ov.remove();
+      sweeping.current = false;
+    }
   };
 
   return (
