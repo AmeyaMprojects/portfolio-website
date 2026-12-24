@@ -7,6 +7,7 @@ import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { monsoonSky } from "@/components/stipple/monsoon-sky";
 import { StipplePicture } from "@/components/stipple/StipplePicture";
+import { finishFirstView, prerendered } from "@/lib/first-view";
 import { reveal } from "@/lib/motion";
 import { scrollToSection } from "@/lib/sections";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
@@ -32,6 +33,13 @@ const HeroSection = () => {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
+  const [skyStarted, setSkyStarted] = React.useState(false);
+  React.useEffect(() => {
+    if (!skyStarted) return;
+    // About how long the clouds take to grow in.
+    const timer = window.setTimeout(finishFirstView, 1600);
+    return () => window.clearTimeout(timer);
+  }, [skyStarted]);
 
   const scrollTo = (id: string) => scrollToSection(id, !reduceMotion);
 
@@ -41,8 +49,13 @@ const HeroSection = () => {
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pb-24 pt-32"
     >
       <div className="pointer-events-none absolute inset-0" data-glass-skip="">
+        {/* In the page's first HTML, so something moves up there while the
+            script that draws the clouds is still on its way. */}
+        <div className="sky-loader" data-started={skyStarted || undefined} aria-hidden />
         <StipplePicture
           scene={monsoonSky}
+          priority
+          onStart={() => setSkyStarted(true)}
           night={mounted && resolvedTheme === "dark"}
           className="absolute inset-0 h-full w-full"
         />
@@ -50,7 +63,7 @@ const HeroSection = () => {
 
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center text-center">
         <motion.div
-          initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.9 }}
+          initial={!prerendered && { opacity: 0, scale: reduceMotion ? 1 : 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={reduceMotion ? { duration: 0.25 } : reveal}
           className="mb-8"
@@ -69,7 +82,7 @@ const HeroSection = () => {
             for fit shouldn't have to reach the contact section to find out. */}
         <motion.p
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-border type-caption bg-secondary/60 px-4 py-2 text-foreground backdrop-blur"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+          initial={!prerendered && { opacity: 0, y: reduceMotion ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.03 }}
         >
@@ -79,7 +92,7 @@ const HeroSection = () => {
 
         <motion.h1
           className="type-display text-foreground"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
+          initial={!prerendered && { opacity: 0, y: reduceMotion ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.06 }}
         >
@@ -99,7 +112,7 @@ const HeroSection = () => {
 
         <motion.div
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
+          initial={!prerendered && { opacity: 0, y: reduceMotion ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.18 }}
         >
@@ -128,7 +141,7 @@ const HeroSection = () => {
 
         <motion.div
           className="mt-10 flex items-center gap-1"
-          initial={{ opacity: 0 }}
+          initial={!prerendered && { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ ...reveal, delay: 0.24 }}
         >
@@ -152,7 +165,7 @@ const HeroSection = () => {
         type="button"
         onClick={() => scrollTo("resume")}
         className="pressable-sm absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full type-ui px-4 py-2 text-subtle transition-colors duration-200 hover:text-foreground"
-        initial={{ opacity: 0 }}
+        initial={!prerendered && { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ ...reveal, delay: 0.3 }}
       >

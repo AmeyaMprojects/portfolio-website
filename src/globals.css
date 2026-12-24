@@ -346,6 +346,59 @@
   }
 }
 
+/* ==========================================================================
+   Sky loader: a faint field of dots with a shimmer passing through it, shaped
+   like the sky that replaces it. CSS only, and it moves by transform, so it
+   keeps going while scripts load.
+   ========================================================================== */
+.sky-loader {
+  --dot: #6fabec;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, var(--dot) 1.4px, transparent 1.9px) 0 0 / 9px 9px,
+    radial-gradient(circle, var(--dot) 1.4px, transparent 1.9px) 4.5px 4.5px / 9px 9px;
+  /* Clear of the text, and thinner towards the ground, like the real sky. */
+  mask-image:
+    radial-gradient(ellipse 26rem 42svh at 50% 51%, transparent 88%, #000 140%),
+    linear-gradient(#000 20%, transparent 85%);
+  mask-composite: intersect;
+  transition: opacity 0.7s ease-out;
+}
+
+.dark .sky-loader {
+  --dot: #4656b4;
+}
+
+.sky-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 10%, hsl(var(--background)) 45% 55%, transparent 90%);
+  /* Gives up after a while, in case the script never arrives. */
+  animation: sky-loader 1.5s linear 14;
+}
+
+.sky-loader[data-started] {
+  opacity: 0;
+}
+
+.sky-loader[data-started]::after {
+  animation-play-state: paused;
+}
+
+@keyframes sky-loader {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-loader::after {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .material-thick,
   .material-regular,

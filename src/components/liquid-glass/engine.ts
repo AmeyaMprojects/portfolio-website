@@ -1673,24 +1673,36 @@ void main() {
 }
 `
 
-function createEngine(): GlassEngine | null {
+type Prepared = { gl: WebGL2RenderingContext; glCanvas: HTMLCanvasElement; vs: WebGLShader; fs: WebGLShader; program: WebGLProgram }
+
+/** Hands the shaders to the GPU without waiting for them. */
+function prepare(): Prepared | null {
   const glCanvas = document.createElement('canvas')
-  const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
+  // Refused where WebGL runs in software: this shader takes seconds there, and the CSS look will do.
+  const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true })
   if (!gl) return null
-  const compile = (type: number, src: string) => {
-    const s = gl.createShader(type)
-    if (!s) return null
-    gl.shaderSource(s, src)
-    gl.compileShader(s)
-    return s
-  }
-  const vs = compile(gl.VERTEX_SHADER, VERTEX)
-  const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
+  const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX)
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT)
   const program = gl.createProgram()
   if (!vs || !fs || !program) return null
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
   gl.linkProgram(program)
+  return { gl, glCanvas, vs, fs, program }
+}
+
+function compileShader(gl: WebGL2RenderingContext, type: number, src: string) {
+  const s = gl.createShader(type)
+  if (!s) return null
+  gl.shaderSource(s, src)
+  gl.compileShader(s)
+  return s
+}
+
+function createEngine(prepared = prepare()): GlassEngine | null {
+  if (!prepared) return null
+  const { gl, glCanvas, vs, fs, program } = prepared
+  const compile = (type: number, src: string) => compileShader(gl, type, src)
   // A shader's own status is asked for only when linking fails: every such question waits for
   // the GPU, and a program that linked has answered it.
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -3562,6 +3574,22 @@ function createEngine(): GlassEngine | null {
 }
 
 let engine: GlassEngine | null | undefined
+
+/**
+ * Creates the shared engine without freezing the page: the browser is asked now and then whether
+ * the shaders are done, instead of being made to wait for them.
+ */
+export async function prepareGlassEngine() {
+  if (engine !== undefined) return
+  const prepared = prepare()
+  const parallel = prepared?.gl.getExtension('KHR_parallel_shader_compile')
+  if (prepared && parallel) {
+    while (!prepared.gl.isContextLost() && !prepared.gl.getProgramParameter(prepared.program, parallel.COMPLETION_STATUS_KHR)) {
+      await new Promise((done) => setTimeout(done, 50))
+    }
+  }
+  if (engine === undefined) engine = createEngine(prepared)
+}
 
 /** The shared engine (created on first use, client only). `null` = no WebGL2: use the CSS look. */
 export function getGlassEngine(): GlassEngine | null {

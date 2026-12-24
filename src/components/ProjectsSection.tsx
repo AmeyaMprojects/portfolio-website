@@ -72,6 +72,7 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
             src={imageUrl}
             alt={`${title} interface`}
             loading="lazy"
+            fetchPriority="low"
             className="h-full w-full object-cover object-top"
           />
         </div>

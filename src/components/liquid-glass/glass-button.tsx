@@ -1,8 +1,20 @@
 import { Button } from '@ui-sdk/react/button'
-import { Children, cloneElement, type ComponentProps, type ReactElement, type ReactNode } from 'react'
+import { Children, cloneElement, lazy, Suspense, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
 import type { GlassTempo } from './engine'
-import { GlassLayer, GlassSwap, type GlassMaterial } from './glass-layer'
+import type { GlassMaterial } from './glass-layer'
+import { firstViewDone } from '@/lib/first-view'
+
+/**
+ * The glass itself is a large download and a slow shader, so it comes after the first screen.
+ * Until then, and where it can't be drawn, the button has its CSS look (`fallback`).
+ */
+const GlassLayer = lazy(async () => {
+  await firstViewDone
+  const [layer, { prepareGlassEngine }] = await Promise.all([import('./glass-layer'), import('./engine')])
+  await prepareGlassEngine()
+  return { default: layer.GlassLayer }
+})
 
 export type GlassButtonSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -62,11 +74,12 @@ export function GlassButton({
   // The glass layer must be the host's first child.
   const content = (label: ReactNode) => (
     <>
-      <GlassLayer material={material} tint={tint} pull={pull} />
-      {/* A label or an icon that changes comes in out of a blur, as in every glass button (GlassSwap). */}
-      {icon && iconPosition === 'start' && <GlassSwap>{icon}</GlassSwap>}
-      <GlassSwap>{label}</GlassSwap>
-      {icon && iconPosition === 'end' && <GlassSwap>{icon}</GlassSwap>}
+      <Suspense fallback={null}>
+        <GlassLayer material={material} tint={tint} pull={pull} />
+      </Suspense>
+      {icon && iconPosition === 'start' && icon}
+      <span>{label}</span>
+      {icon && iconPosition === 'end' && icon}
     </>
   )
   if (asChild) {

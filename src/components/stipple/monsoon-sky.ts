@@ -67,7 +67,7 @@ export const monsoonSky: StippleScene = (width, height, night) => {
       canvas: sky.canvas,
       marks: stars,
       density: (x, y) => 0.8 * open(x, y) * (1 - smooth(0.1, 0.8, y / height)),
-      delay: (x, y) => 0.2 + (y / height) * 1.1 + noise2(x / 90, y / 90) * 0.6,
+      delay: (x, y) => (y / height) * 0.6 + noise2(x / 90, y / 90) * 0.4,
     },
   ];
 
@@ -139,7 +139,7 @@ export const monsoonSky: StippleScene = (width, height, night) => {
       canvas: cloud.canvas,
       offset: [left, bottom - floor],
       density: (x, y) => 0.95 * open(x, y) * (1 - 0.6 * smooth(bottom - span * 0.22, bottom, y)),
-      delay: (x) => 0.7 + noise2(x / 60, seed) * 0.8,
+      delay: (x) => 0.25 + noise2(x / 60, seed) * 0.6,
       float: { range: 7 + size * 9, phase: seed },
     });
   }

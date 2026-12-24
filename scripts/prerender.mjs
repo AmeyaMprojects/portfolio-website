@@ -46,6 +46,10 @@ async function run() {
       await page.goto(url, { waitUntil: "networkidle" });
       await page.waitForTimeout(400);
 
+      // The clouds are drawn by now, but a visitor's are not: bring the
+      // loader back in the saved page.
+      await page.$$eval(".sky-loader", (els) => els.forEach((el) => el.removeAttribute("data-started")));
+
       const rootHtml = await page.$eval("#root", (el) => el.innerHTML);
 
       const distIndex = path.join(process.cwd(), "dist", "index.html");

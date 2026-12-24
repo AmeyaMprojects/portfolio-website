@@ -3,7 +3,6 @@
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { useTheme } from "next-themes";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { spring } from "@/lib/motion";
 import { scrollToSection, sectionAnchor } from "@/lib/sections";
@@ -29,11 +28,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [active, setActive] = React.useState("home");
   const [scrolled, setScrolled] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
-  const { resolvedTheme } = useTheme();
   const reduceMotion = useReducedMotion();
-
-  React.useEffect(() => setMounted(true), []);
 
   /* Scroll spy. Sections stay pinned on screen while the next one covers
      them, so their own boxes can't say which is current; each section's
@@ -77,11 +72,6 @@ const Navbar = () => {
     setIsOpen(false);
   };
 
-  const logo =
-    mounted && resolvedTheme === "dark"
-      ? "/logo1-removebg-preview.png"
-      : "/logo1-dark.png";
-
   return (
     <>
       {/* No full-width scroll edge here: sections stack and dim under one
@@ -102,10 +92,12 @@ const Navbar = () => {
             className="pressable-sm flex shrink-0 items-center rounded-full px-2 py-1"
             aria-label="Back to top"
           >
+            {/* CSS picks the logo, so it is right before any script runs. */}
+            <img src="/logo1-dark.png" alt="Ameya Mhatre" className="h-7 w-auto dark:hidden" width={28} height={28} />
             <img
-              src={logo}
+              src="/logo1-removebg-preview.png"
               alt="Ameya Mhatre"
-              className="h-7 w-auto"
+              className="hidden h-7 w-auto dark:block"
               width={28}
               height={28}
             />
