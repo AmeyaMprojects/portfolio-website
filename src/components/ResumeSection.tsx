@@ -90,21 +90,22 @@ const ResumeSection = () => {
             {/* The node sits on the rail, ringed in the section colour so the
                 line appears to pass behind it rather than stop at it. */}
             <span
-              className="absolute -left-[2.3rem] top-1.5 h-2.5 w-2.5 rounded-full bg-blue ring-4 ring-surface sm:-left-[2.8rem]"
+              className="absolute -left-[2.3rem] top-2 h-2.5 w-2.5 rounded-full bg-blue ring-4 ring-surface sm:-left-[2.8rem]"
               aria-hidden
             />
 
             <SurfaceCard interactive className="p-6 sm:p-7">
               {/* Date and place are the same kind of fact, so they share a line
                   and a weight instead of stacking into a third hierarchy. */}
-              <p className="type-caption mb-2 text-subtle">
-                {item.date} · {item.location}
+              <p className="type-caption mb-2 flex flex-wrap gap-x-4 text-subtle">
+                <span>{item.date}</span>
+                <span>{item.location}</span>
               </p>
               <h3 className="type-headline text-foreground">{item.title}</h3>
               <p className="type-caption mt-1 text-blue">{item.subtitle}</p>
 
               {item.description.length > 0 && (
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-4 space-y-3">
                   {item.description.map((desc) => (
                     <li
                       key={desc}
@@ -117,7 +118,7 @@ const ResumeSection = () => {
               )}
 
               {item.meta && (
-                <dl className="mt-4 space-y-1.5">
+                <dl className="mt-4 space-y-2">
                   {item.meta.map((line) => (
                     <dd key={line} className="type-body text-muted-foreground">
                       {line}

@@ -246,8 +246,6 @@
   .type-eyebrow {
     font-size: 0.75rem;
     line-height: 1.2;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
     font-weight: 600;
   }
 
@@ -347,7 +345,7 @@
   }
 
   .pressable-sm:active {
-    transform: scale(0.94);
+    transform: scale(0.97);
   }
 }
 

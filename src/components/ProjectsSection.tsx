@@ -80,22 +80,22 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
       <div className="flex flex-1 flex-col p-6">
         <h3 className="type-headline text-balance text-foreground">{title}</h3>
         {highlights && (
-          <ul className="mt-3 flex flex-wrap gap-1.5">
+          <ul className="mt-3 flex flex-wrap gap-2">
             {highlights.map((item) => (
               <li
                 key={item}
-                className="rounded-full bg-blue/10 px-2.5 py-1 text-[0.75rem] font-medium leading-none text-blue"
+                className="rounded-full bg-blue/10 px-3 py-1 text-[0.75rem] font-medium leading-none text-blue"
               >
                 {item}
               </li>
             ))}
           </ul>
         )}
-        <p className="type-body mt-2.5 flex-1 text-muted-foreground">{description}</p>
+        <p className="type-body mt-3 flex-1 text-muted-foreground">{description}</p>
 
         {/* Technologies are metadata, not actions — they read as quiet text
             rather than as a row of tappable-looking chips. */}
-        <p className="type-caption mt-5 text-subtle">{technologies.join(" · ")}</p>
+        <ul className="type-caption mt-5 flex flex-wrap gap-x-4 gap-y-2 text-subtle">{technologies.map((tech) => (<li key={tech}>{tech}</li>))}</ul>
 
         <div className="mt-5 flex flex-wrap gap-2">
           {liveDemoLink && (

@@ -90,7 +90,7 @@ const ContactSection = () => {
 
   const fieldError = (name: FieldName) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="type-caption mt-1.5 text-destructive">
+      <p id={`${name}-error`} className="type-caption mt-2 text-destructive">
         {errors[name]}
       </p>
     ) : null;
@@ -154,7 +154,7 @@ const ContactSection = () => {
                     <Check className="h-6 w-6" />
                   </span>
                   <h3 className="type-headline text-foreground">Message sent</h3>
-                  <p className="type-body mt-2 max-w-xs text-muted-foreground">
+                  <p className="type-body mt-2 text-muted-foreground">
                     Thanks for reaching out — I&rsquo;ll get back to you soon.
                   </p>
                   {/* Agency: the completion state isn't a dead end. */}
@@ -186,7 +186,7 @@ const ContactSection = () => {
                         type="text"
                         autoComplete="name"
                         placeholder="Your name"
-                        className="mt-1.5"
+                        className="mt-2"
                         disabled={isLoading}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? "name-error" : undefined}
@@ -205,7 +205,7 @@ const ContactSection = () => {
                         type="email"
                         autoComplete="email"
                         placeholder="you@example.com"
-                        className="mt-1.5"
+                        className="mt-2"
                         disabled={isLoading}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "email-error" : undefined}
@@ -223,7 +223,7 @@ const ContactSection = () => {
                         name="message"
                         rows={5}
                         placeholder="What would you like to build?"
-                        className="mt-1.5"
+                        className="mt-2"
                         disabled={isLoading}
                         aria-invalid={Boolean(errors.message)}
                         aria-describedby={errors.message ? "message-error" : undefined}

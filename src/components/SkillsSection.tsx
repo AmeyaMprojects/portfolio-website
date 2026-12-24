@@ -125,14 +125,14 @@ const groups: Group[] = [
 
 const listClass: Record<Layout, string> = {
   feature: "grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-1 lg:gap-y-6",
-  row: "flex flex-wrap gap-2.5",
+  row: "flex flex-wrap gap-3",
   stack: "space-y-3",
 };
 
 const itemClass: Record<Layout, string> = {
-  feature: "group flex items-center gap-2.5",
-  row: "group flex items-center gap-2 rounded-full border border-border bg-background/60 px-3.5 py-2",
-  stack: "group flex items-start gap-2.5",
+  feature: "group flex items-center gap-3",
+  row: "group flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2",
+  stack: "group flex items-start gap-3",
 };
 
 const nameClass: Record<Layout, string> = {
@@ -193,7 +193,7 @@ const SkillsSection = () => {
                     className={itemClass[layout]}
                   >
                     <motion.span
-                      className={cn("shrink-0", layout === "stack" && "mt-0.5")}
+                      className={cn("shrink-0", layout === "stack" && "mt-1")}
                       whileHover={!reduceMotion ? { y: -1, scale: 1.08 } : undefined}
                       transition={spring.snap}
                     >

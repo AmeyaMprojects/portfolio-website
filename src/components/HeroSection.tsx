@@ -59,13 +59,13 @@ const HeroSection = () => {
         {/* What I'm after, stated before anything else: a recruiter scanning
             for fit shouldn't have to reach the contact form to find out. */}
         <motion.p
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 text-[0.8125rem] font-medium text-foreground backdrop-blur"
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-4 py-2 text-[0.8125rem] font-medium text-foreground backdrop-blur"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.03 }}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
-          Seeking software engineering internships · Summer 2027
+          Seeking software engineering internships for Summer 2027
         </motion.p>
 
         <motion.h1
@@ -78,14 +78,14 @@ const HeroSection = () => {
         </motion.h1>
 
         <motion.p
-          className="type-lead mt-5 max-w-xl text-balance text-muted-foreground"
+          className="type-lead mt-5 text-balance text-muted-foreground"
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.12 }}
         >
           I build backend and distributed systems — payment networks, LLM agent
           pipelines, and quantitative engines. Third-year Computer Science (Data
-          Science) at Manipal Institute of Technology, Bengaluru · Class of 2028.
+          Science) at Manipal Institute of Technology, Bengaluru. Class of 2028.
         </motion.p>
 
         <motion.div

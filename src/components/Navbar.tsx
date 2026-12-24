@@ -91,7 +91,7 @@ const Navbar = () => {
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
         <nav
           className={cn(
-            "mx-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-full py-1.5 pl-2 pr-1.5",
+            "mx-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-full py-2 pl-2 pr-2",
             "material-regular material-edge",
             "transition-shadow duration-300 ease-apple",
             scrolled ? "shadow-md" : "shadow-none",
@@ -100,7 +100,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => scrollTo("home")}
-            className="pressable-sm flex shrink-0 items-center rounded-full px-1.5 py-1"
+            className="pressable-sm flex shrink-0 items-center rounded-full px-2 py-1"
             aria-label="Back to top"
           >
             <img
@@ -113,14 +113,14 @@ const Navbar = () => {
           </button>
 
           {/* Desktop */}
-          <div className="hidden items-center gap-0.5 md:flex">
+          <div className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
               <button
                 key={item.href}
                 type="button"
                 onClick={() => scrollTo(item.href)}
                 className={cn(
-                  "pressable-sm relative rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium tracking-[-0.004em]",
+                  "pressable-sm relative rounded-full px-4 py-2 text-[0.8125rem] font-medium tracking-[-0.004em]",
                   "transition-colors duration-200 ease-apple",
                   active === item.href
                     ? "text-foreground"
