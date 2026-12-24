@@ -4,7 +4,6 @@ import ResumeSection from "@/components/ResumeSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
 import { StackSections } from "@/components/ScrollTransitions";
 
 /**
@@ -31,7 +30,6 @@ const Index = () => {
           <ContactSection />
         </StackSections>
       </main>
-      <Footer />
     </div>
   );
 };

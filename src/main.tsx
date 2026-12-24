@@ -5,7 +5,7 @@ import "./globals.css";
 // The production build is prerendered (see scripts/prerender.mjs), so
 // crawlers get real markup on the raw HTML response. The client still does
 // a normal fresh render rather than hydrating over that markup: several
-// components (Footer, Navbar, ThemeToggle) gate theme-dependent output
+// components (ContactSection, Navbar, ThemeToggle) gate theme-dependent output
 // behind a `mounted` check that flips true almost immediately after mount —
 // by the time the prerender snapshot is captured, that check has already
 // resolved, so the snapshot reflects post-mount state while a real

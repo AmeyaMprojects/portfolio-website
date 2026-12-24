@@ -1,0 +1,90 @@
+"use client";
+
+import * as React from "react";
+import { createStipple, type Stipple, type StippleScene } from "./engine";
+
+interface StipplePictureProps {
+  scene: StippleScene;
+  night: boolean;
+  /** Describes the finished picture. */
+  label: string;
+  /** Must give the element a height. */
+  className?: string;
+}
+
+/**
+ * Draws a scene in dots. The dots are worked out shortly before the picture
+ * scrolls into view, grow in once a third of it is showing, and stop costing
+ * anything while it is off screen.
+ */
+export function StipplePicture({ scene, night, label, className }: StipplePictureProps) {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const stippleRef = React.useRef<Stipple | null>(null);
+  const nightRef = React.useRef(night);
+  nightRef.current = night;
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stipple: Stipple | null = null;
+    let near = false;
+    let started = false;
+    let visible = false;
+    let timer = 0;
+    let idle = 0;
+
+    const start = () => {
+      stipple?.destroy();
+      stipple = createStipple(canvas, scene, { night: nightRef.current, still: motion.matches });
+      stippleRef.current = stipple;
+      stipple?.resize(canvas.clientWidth, canvas.clientHeight);
+      if (visible && started) stipple?.play();
+    };
+
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || near) return;
+        near = true;
+        nearby.disconnect();
+        // Working out the dots takes a moment, so wait for a gap in scrolling.
+        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(start, { timeout: 500 });
+        else start();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    const inView = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (entry.intersectionRatio >= 0.33) started = true;
+        if (visible && started) stipple?.play();
+        else stipple?.pause();
+      },
+      { threshold: [0, 0.33] },
+    );
+    const resized = new ResizeObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => stipple?.resize(canvas.clientWidth, canvas.clientHeight), 150);
+    });
+    const onMotion = () => near && start();
+
+    nearby.observe(canvas);
+    inView.observe(canvas);
+    resized.observe(canvas);
+    motion.addEventListener("change", onMotion);
+    return () => {
+      window.clearTimeout(timer);
+      window.cancelIdleCallback?.(idle);
+      nearby.disconnect();
+      inView.disconnect();
+      resized.disconnect();
+      motion.removeEventListener("change", onMotion);
+      stipple?.destroy();
+      stippleRef.current = null;
+    };
+  }, [scene]);
+
+  React.useEffect(() => stippleRef.current?.setNight(night), [night]);
+
+  return <canvas ref={canvasRef} role="img" aria-label={label} className={className} />;
+}

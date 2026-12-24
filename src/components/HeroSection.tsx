@@ -57,7 +57,7 @@ const HeroSection = () => {
         </motion.div>
 
         {/* What I'm after, stated before anything else: a recruiter scanning
-            for fit shouldn't have to reach the contact form to find out. */}
+            for fit shouldn't have to reach the contact section to find out. */}
         <motion.p
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-4 py-2 text-[0.8125rem] font-medium text-foreground backdrop-blur"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
