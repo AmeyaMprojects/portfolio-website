@@ -8,12 +8,32 @@
    deliberate choice, not a default — see the comment on each block.
    ========================================================================= */
 
+/* Young Serif carries the name, headings and card titles. Its license is in
+   public/fonts. It has one weight, so headings are 400. */
+@font-face {
+  font-family: "Young Serif";
+  src: url("/fonts/young-serif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Georgia, resized to take the same room while the font loads. */
+@font-face {
+  font-family: "Young Serif Fallback";
+  src: local("Georgia");
+  size-adjust: 113.17%;
+  ascent-override: 92.78%;
+  descent-override: 32.69%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
     /* --- Type sizes -----------------------------------------------------
        Four sizes: 14, 17, 36, 72. Weights are 400, 500, 600. Card titles
-       share the body size and stand out by weight and colour.
+       share the body size and stand out by typeface and colour.
        Use the .type-* classes below rather than one-off sizes. */
+    --font-heading: "Young Serif", "Young Serif Fallback", Georgia, serif;
     --text-small: 0.875rem;
     --text-body: 1.0625rem;
     --text-section: clamp(1.75rem, 2.6vw, 2.25rem);
@@ -203,25 +223,27 @@
 
 @layer components {
   .type-display {
+    font-family: var(--font-heading);
     font-size: var(--text-display);
     line-height: 1.05;
-    letter-spacing: -0.035em;
-    font-weight: 600;
-    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    font-weight: 400;
   }
 
   .type-section {
+    font-family: var(--font-heading);
     font-size: var(--text-section);
     line-height: 1.15;
-    letter-spacing: -0.025em;
-    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-weight: 400;
   }
 
   .type-headline {
+    font-family: var(--font-heading);
     font-size: var(--text-body);
     line-height: 1.3;
-    letter-spacing: -0.011em;
-    font-weight: 600;
+    letter-spacing: 0;
+    font-weight: 400;
   }
 
   .type-body {

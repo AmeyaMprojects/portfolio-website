@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { spring } from "@/lib/motion";
-import { scrollToSection, sectionAnchor } from "@/lib/sections";
+import { scrollToSection } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 /** Names describe what's actually there — "Work", not "Home". */
@@ -30,11 +30,9 @@ const Navbar = () => {
   const [scrolled, setScrolled] = React.useState(false);
   const reduceMotion = useReducedMotion();
 
-  /* Scroll spy. Sections stay pinned on screen while the next one covers
-     them, so their own boxes can't say which is current; each section's
-     in-flow anchor can. The current one is the last whose anchor has passed
-     a line 40% down the viewport, so the highlight changes when a section
-     *reads* as current, not when its first pixel appears. */
+  /* Scroll spy. The current section is the last whose top has passed a line
+     40% down the viewport, so the highlight changes when a section *reads* as
+     current, not when its first pixel appears. */
   React.useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -42,8 +40,8 @@ const Navbar = () => {
       const line = window.innerHeight * 0.4;
       let current = navItems[0].href;
       for (const { href } of navItems) {
-        const anchor = sectionAnchor(href);
-        if (anchor && anchor.getBoundingClientRect().top <= line) current = href;
+        const section = document.getElementById(href);
+        if (section && section.getBoundingClientRect().top <= line) current = href;
       }
       setActive(current);
     };
@@ -74,9 +72,8 @@ const Navbar = () => {
 
   return (
     <>
-      {/* No full-width scroll edge here: sections stack and dim under one
-          another, and a band in the page colour would sit undimmed on top.
-          The toolbar's own material blurs what passes under it. */}
+      {/* No full-width scroll edge here: the toolbar's own material blurs what
+          passes under it. */}
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
         <nav
           className={cn(
@@ -147,15 +144,17 @@ const Navbar = () => {
 
         {/* Mobile sheet. It enters downward from the toolbar and leaves back up
             the same way — the panel belongs to the button that opened it, so
-            the origin is anchored there rather than at the panel's centre. */}
+            the origin is anchored there rather than at the panel's centre.
+            Do not animate its height: framer-motion then puts the scroll back
+            where it was, which cancels the jump to the tapped section. */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               key="mobile-menu"
               className="mx-auto mt-2 w-full max-w-3xl origin-top overflow-hidden rounded-card material-thick material-edge shadow-lg md:hidden"
-              initial={{ opacity: 0, height: 0, scale: reduceMotion ? 1 : 0.98 }}
-              animate={{ opacity: 1, height: "auto", scale: 1 }}
-              exit={{ opacity: 0, height: 0, scale: reduceMotion ? 1 : 0.98 }}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : -12, scale: reduceMotion ? 1 : 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: reduceMotion ? 0 : -12, scale: reduceMotion ? 1 : 0.96 }}
               transition={reduceMotion ? { duration: 0.18 } : spring.sheet}
             >
               <ul className="flex flex-col p-2">
