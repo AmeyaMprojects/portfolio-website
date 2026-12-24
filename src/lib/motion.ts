@@ -27,10 +27,10 @@ export const spring = {
 
   /** Momentum-driven settle. Only after a gesture. damping ~0.8 */
   momentum: { type: "spring", bounce: 0.22, duration: 0.4 } as Transition,
-
-  /** Entrances that travel a longer distance and should settle calmly. */
-  reveal: { type: "spring", bounce: 0, duration: 0.55 } as Transition,
 } satisfies Record<string, Transition>;
+
+/** Entrances and scroll reveals: a fixed 0.7s ease-out, not a spring. */
+export const reveal: Transition = { duration: 0.7, ease: "easeOut" };
 
 /**
  * Scroll-reveal variants.
@@ -44,7 +44,7 @@ export const revealVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: spring.reveal,
+    transition: reveal,
   },
 };
 

@@ -120,7 +120,7 @@ const Navbar = () => {
                 type="button"
                 onClick={() => scrollTo(item.href)}
                 className={cn(
-                  "pressable-sm relative rounded-full px-4 py-2 text-[0.8125rem] font-medium tracking-[-0.004em]",
+                  "pressable-sm relative rounded-full type-ui px-4 py-2",
                   "transition-colors duration-200 ease-apple",
                   active === item.href
                     ? "text-foreground"
@@ -174,7 +174,7 @@ const Navbar = () => {
                       type="button"
                       onClick={() => scrollTo(item.href)}
                       className={cn(
-                        "pressable w-full rounded-lg px-4 py-3 text-left text-[1.0625rem] font-medium tracking-[-0.006em]",
+                        "pressable w-full rounded-lg px-4 py-3 type-body text-left font-medium",
                         active === item.href
                           ? "bg-foreground/[0.07] text-foreground"
                           : "text-muted-foreground",

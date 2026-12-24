@@ -74,12 +74,13 @@ const ResumeSection = () => {
   return (
     <Section
       id="resume"
-      eyebrow="Journey"
-      title="Where I've been"
+      title="Where I’ve been"
       description="Roles, study, and the work that shaped how I build."
       tone="raised"
     >
-      <ol className="relative ml-1 border-l border-border pl-8 sm:pl-10">
+      {/* Same width as the section header, which keeps bullets near 70
+          characters a line. */}
+      <ol className="relative ml-1 max-w-2xl border-l border-border pl-8 sm:pl-10">
         {timelineData.map((item, index) => (
           <Reveal
             as="li"

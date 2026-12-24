@@ -19,8 +19,7 @@ const NotFound = () => {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="max-w-md text-center">
-        <p className="type-eyebrow mb-4 text-subtle">Error 404</p>
-        <h1 className="type-title text-foreground">This page doesn&rsquo;t exist</h1>
+        <h1 className="type-section text-foreground">This page doesn&rsquo;t exist</h1>
         <p className="type-body mt-4 text-muted-foreground">
           The link may be outdated, or the address slightly off.
         </p>

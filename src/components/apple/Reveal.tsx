@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
-import { spring, viewportOnce } from "@/lib/motion";
+import { reveal, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type RevealProps = HTMLMotionProps<"div"> & {
@@ -35,7 +35,7 @@ export const Reveal = React.forwardRef<HTMLDivElement, RevealProps>(
           y: 0,
           transition: reduceMotion
             ? { duration: 0.2, ease: "easeOut", delay }
-            : { ...spring.reveal, delay },
+            : { ...reveal, delay },
         }}
         viewport={viewportOnce}
         {...props}

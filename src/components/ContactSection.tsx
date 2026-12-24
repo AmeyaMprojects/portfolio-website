@@ -23,7 +23,6 @@ const ContactSection = () => {
     <div className="relative flex min-h-[100svh] flex-col overflow-hidden bg-surface">
       <Section
         id="contact"
-        eyebrow="Contact"
         title="Get in touch"
         description="Looking for software engineering internships for Summer 2027. Email is the fastest way to reach me."
         tone="raised"

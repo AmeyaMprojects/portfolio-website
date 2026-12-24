@@ -4,7 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
-import { spring } from "@/lib/motion";
+import { reveal } from "@/lib/motion";
 import { scrollToSection } from "@/lib/sections";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
 
@@ -39,11 +39,11 @@ const HeroSection = () => {
         <div className="ambient-field" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={reduceMotion ? { duration: 0.25 } : spring.move}
+          transition={reduceMotion ? { duration: 0.25 } : reveal}
           className="mb-8"
         >
           <img
@@ -59,12 +59,12 @@ const HeroSection = () => {
         {/* What I'm after, stated before anything else: a recruiter scanning
             for fit shouldn't have to reach the contact section to find out. */}
         <motion.p
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-4 py-2 text-[0.8125rem] font-medium text-foreground backdrop-blur"
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-border type-caption bg-secondary/60 px-4 py-2 text-foreground backdrop-blur"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.03 }}
+          transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.03 }}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />
           Seeking software engineering internships for Summer 2027
         </motion.p>
 
@@ -72,16 +72,16 @@ const HeroSection = () => {
           className="type-display text-foreground"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.06 }}
+          transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.06 }}
         >
           Ameya Mhatre
         </motion.h1>
 
         <motion.p
-          className="type-lead mt-5 text-balance text-muted-foreground"
+          className="type-body mt-5 text-balance text-muted-foreground"
           initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.12 }}
+          transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.12 }}
         >
           I build backend and distributed systems — payment networks, LLM agent
           pipelines, and quantitative engines. Third-year Computer Science (Data
@@ -92,7 +92,7 @@ const HeroSection = () => {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={reduceMotion ? { duration: 0.25 } : { ...spring.reveal, delay: 0.18 }}
+          transition={reduceMotion ? { duration: 0.25 } : { ...reveal, delay: 0.18 }}
         >
           {/* The primary action is the one tinted pane; the others are clear
               glass, so the hierarchy survives the material. */}
@@ -121,7 +121,7 @@ const HeroSection = () => {
           className="mt-10 flex items-center gap-1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.28 }}
+          transition={{ ...reveal, delay: 0.24 }}
         >
           {socials.map(({ label, href, icon: Icon }) => (
             <a
@@ -142,10 +142,10 @@ const HeroSection = () => {
       <motion.button
         type="button"
         onClick={() => scrollTo("resume")}
-        className="pressable-sm absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-subtle transition-colors duration-200 hover:text-foreground"
+        className="pressable-sm absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full type-ui px-4 py-2 text-subtle transition-colors duration-200 hover:text-foreground"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.5 }}
+        transition={{ ...reveal, delay: 0.3 }}
       >
         <ArrowDown className="h-3.5 w-3.5" />
         Scroll

@@ -6,7 +6,6 @@ import { Reveal } from "./Reveal";
 
 type SectionProps = {
   id: string;
-  eyebrow?: string;
   title: string;
   description?: string;
   /** Alternating band so adjacent sections separate without drawing a rule. */
@@ -24,7 +23,6 @@ type SectionProps = {
  */
 export function Section({
   id,
-  eyebrow,
   title,
   description,
   tone = "base",
@@ -42,17 +40,12 @@ export function Section({
     >
       <div className="mx-auto w-full max-w-5xl">
         <header className="mb-14 max-w-2xl">
-          {eyebrow && (
-            <Reveal>
-              <p className="type-eyebrow mb-3 text-blue">{eyebrow}</p>
-            </Reveal>
-          )}
-          <Reveal delay={0.04}>
+          <Reveal>
             <h2 className="type-section text-foreground">{title}</h2>
           </Reveal>
           {description && (
-            <Reveal delay={0.08}>
-              <p className="type-lead mt-4 text-muted-foreground">{description}</p>
+            <Reveal delay={0.04}>
+              <p className="type-body mt-4 text-muted-foreground">{description}</p>
             </Reveal>
           )}
         </header>

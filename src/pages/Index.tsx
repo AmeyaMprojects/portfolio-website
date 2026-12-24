@@ -15,7 +15,7 @@ const Index = () => {
     <div className="min-h-screen bg-background text-foreground">
       <a
         href="#home"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-blue-foreground"
+        className="type-ui sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-blue-foreground"
       >
         Skip to content
       </a>

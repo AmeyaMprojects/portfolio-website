@@ -84,7 +84,7 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
             {highlights.map((item) => (
               <li
                 key={item}
-                className="rounded-full bg-blue/10 px-3 py-1 text-[0.75rem] font-medium leading-none text-blue"
+                className="rounded-full bg-blue/10 type-caption px-3 py-1 text-blue"
               >
                 {item}
               </li>
@@ -122,8 +122,7 @@ const ProjectsSection = () => {
   return (
     <Section
       id="projects"
-      eyebrow="Work"
-      title="Things I've built"
+      title="Things I’ve built"
       description="Payment rails, backend services, and full-stack apps, built end to end — from the ledger to the interface."
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

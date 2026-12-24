@@ -10,6 +10,15 @@
 
 @layer base {
   :root {
+    /* --- Type sizes -----------------------------------------------------
+       Four sizes: 14, 17, 36, 72. Weights are 400, 500, 600. Card titles
+       share the body size and stand out by weight and colour.
+       Use the .type-* classes below rather than one-off sizes. */
+    --text-small: 0.875rem;
+    --text-body: 1.0625rem;
+    --text-section: clamp(1.75rem, 2.6vw, 2.25rem);
+    --text-display: clamp(2.5rem, 6.5vw, 4.5rem);
+
     /* --- Surfaces -------------------------------------------------------
        Two levels only: the page, and things that sit on the page. Apple
        builds depth with material and shadow, not with a dozen greys. */
@@ -158,8 +167,8 @@
     @apply bg-background text-foreground;
     /* System font first: it already ships optical sizing, tracking tables
        and legibility tuning we would otherwise have to rebuild. */
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-      "Helvetica Neue", "Inter", system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
+      "Helvetica Neue", sans-serif;
     font-size: 100%;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -194,59 +203,45 @@
 
 @layer components {
   .type-display {
-    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+    font-size: var(--text-display);
     line-height: 1.05;
-    letter-spacing: -0.028em;
-    font-weight: 700;
+    letter-spacing: -0.035em;
+    font-weight: 600;
     font-optical-sizing: auto;
   }
 
-  .type-title {
-    font-size: clamp(1.875rem, 3.6vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.022em;
-    font-weight: 650;
-  }
-
   .type-section {
-    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-size: var(--text-section);
     line-height: 1.15;
-    letter-spacing: -0.018em;
-    font-weight: 620;
+    letter-spacing: -0.025em;
+    font-weight: 600;
   }
 
   .type-headline {
-    font-size: 1.1875rem;
+    font-size: var(--text-body);
     line-height: 1.3;
     letter-spacing: -0.011em;
     font-weight: 600;
   }
 
   .type-body {
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     line-height: 1.6;
-    letter-spacing: -0.004em;
     font-weight: 400;
   }
 
-  .type-lead {
-    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  /* Controls and short interface text: nav, buttons, list items. */
+  .type-ui {
+    font-size: var(--text-small);
     line-height: 1.5;
-    letter-spacing: -0.008em;
-    font-weight: 400;
-  }
-
-  .type-caption {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    letter-spacing: 0.006em; /* small text opens up slightly */
     font-weight: 500;
   }
 
-  .type-eyebrow {
-    font-size: 0.75rem;
-    line-height: 1.2;
-    font-weight: 600;
+  .type-caption {
+    font-size: var(--text-small);
+    line-height: 1.4;
+    letter-spacing: 0.006em; /* small text opens up slightly */
+    font-weight: 500;
   }
 
   /* ==========================================================================

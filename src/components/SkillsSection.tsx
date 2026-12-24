@@ -136,9 +136,9 @@ const itemClass: Record<Layout, string> = {
 };
 
 const nameClass: Record<Layout, string> = {
-  feature: "text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-foreground",
-  row: "text-[0.9375rem] leading-none tracking-[-0.004em] text-foreground",
-  stack: "text-[0.9375rem] leading-snug tracking-[-0.004em] text-foreground",
+  feature: "type-headline text-foreground",
+  row: "type-ui font-normal leading-none text-foreground",
+  stack: "type-ui font-normal leading-snug text-foreground",
 };
 
 /**
@@ -157,7 +157,6 @@ const SkillsSection = () => {
   return (
     <Section
       id="skills"
-      eyebrow="Skills"
       title="What I work with"
       description="The languages, infrastructure, and fundamentals I build on."
       className="relative isolate overflow-hidden"
@@ -207,12 +206,6 @@ const SkillsSection = () => {
           </Reveal>
         ))}
       </div>
-
-      <Reveal delay={0.2} className="mt-8">
-        <p className="type-body text-muted-foreground">
-          Outside the stack: financial markets, sports analytics, and applied AI.
-        </p>
-      </Reveal>
     </Section>
   );
 };
