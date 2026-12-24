@@ -14,7 +14,7 @@ interface StipplePictureProps {
 
 /**
  * Draws a scene in dots. The dots are worked out shortly before the picture
- * scrolls into view, grow in once a third of it is showing, and stop costing
+ * scrolls into view, grow in once a third of it (or half the screen) is showing, and stop costing
  * anything while it is off screen.
  */
 export function StipplePicture({ scene, night, label, className }: StipplePictureProps) {
@@ -56,11 +56,13 @@ export function StipplePicture({ scene, night, label, className }: StipplePictur
     const inView = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        if (entry.intersectionRatio >= 0.33) started = true;
+        // A picture taller than the screen may never show a third of itself.
+        const filled = entry.intersectionRect.height / window.innerHeight;
+        if (entry.intersectionRatio >= 0.33 || filled >= 0.5) started = true;
         if (visible && started) stipple?.play();
         else stipple?.pause();
       },
-      { threshold: [0, 0.33] },
+      { threshold: [0, 0.1, 0.2, 0.33] },
     );
     const resized = new ResizeObserver(() => {
       window.clearTimeout(timer);

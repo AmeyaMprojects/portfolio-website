@@ -2,10 +2,13 @@
 
 import React from "react";
 import { Download } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/apple/Reveal";
 import { Section } from "@/components/apple/Section";
 import { SurfaceCard } from "@/components/apple/SurfaceCard";
+import { ghatRoad } from "@/components/stipple/ghat-road";
+import { StipplePicture } from "@/components/stipple/StipplePicture";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
 
 interface TimelineItemProps {
@@ -69,15 +72,35 @@ const timelineData: TimelineItemProps[] = [
  * alternating timeline is a common pattern, but it forces the eye to
  * zig-zag and collapses awkwardly on narrow screens — one column reads
  * faster and behaves identically everywhere.
+ *
+ * That leaves the right side free on wide screens, where a ghat road climbs
+ * alongside. Narrow screens get a low version of it above the timeline.
  */
 const ResumeSection = () => {
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const night = mounted && resolvedTheme === "dark";
+
   return (
     <Section
       id="resume"
       title="Where I’ve been"
       description="Roles, study, and the work that shaped how I build."
       tone="raised"
+      backdrop={
+        <div
+          className="pointer-events-none absolute inset-y-0 left-[max(44.5rem,calc(50%+11.25rem))] right-0 hidden lg:block"
+          data-glass-skip=""
+        >
+          <StipplePicture scene={ghatRoad} night={night} className="absolute inset-0 h-full w-full" />
+        </div>
+      }
     >
+      <div className="pointer-events-none -mx-6 -mt-10 mb-6 h-60 sm:h-72 lg:hidden" data-glass-skip="">
+        <StipplePicture scene={ghatRoad} night={night} className="block h-full w-full" />
+      </div>
+
       {/* Same width as the section header, which keeps bullets near 70
           characters a line. */}
       <ol className="relative ml-1 max-w-2xl border-l border-border pl-8 sm:pl-10">

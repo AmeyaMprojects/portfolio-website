@@ -11,6 +11,8 @@ type SectionProps = {
   /** Alternating band so adjacent sections separate without drawing a rule. */
   tone?: "base" | "raised";
   className?: string;
+  /** Decoration behind the content, positioned against the whole section. */
+  backdrop?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -27,6 +29,7 @@ export function Section({
   description,
   tone = "base",
   className,
+  backdrop,
   children,
 }: SectionProps) {
   return (
@@ -35,10 +38,12 @@ export function Section({
       className={cn(
         "scroll-mt-28 px-6 py-24 sm:py-32",
         tone === "raised" ? "bg-surface" : "bg-background",
+        backdrop && "relative overflow-hidden",
         className,
       )}
     >
-      <div className="mx-auto w-full max-w-5xl">
+      {backdrop}
+      <div className={cn("mx-auto w-full max-w-5xl", backdrop && "relative")}>
         <header className="mb-14 max-w-2xl">
           <Reveal>
             <h2 className="type-section text-foreground">{title}</h2>

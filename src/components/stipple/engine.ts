@@ -120,6 +120,8 @@ interface Dots {
   floats: Float32Array; // x y | delay size sway seed | driftSpeed driftAnchor floatRange floatPhase
   colors: Uint8ClampedArray; // day rgba | night rgba
   lastDelay: number;
+  /** Whether anything still moves once the picture has grown in. */
+  moves: boolean;
 }
 
 function buildDots(scene: StippleScene, width: number, height: number, spacing: number, dotSize: number): Dots {
@@ -180,6 +182,7 @@ function buildDots(scene: StippleScene, width: number, height: number, spacing: 
     floats: new Float32Array(floats),
     colors: new Uint8ClampedArray(colors),
     lastDelay,
+    moves: day.some((layer) => layer.sway || layer.drift || layer.float),
   };
 }
 
@@ -197,6 +200,7 @@ export function createStipple(canvas: HTMLCanvasElement, scene: StippleScene, op
   let uniforms: Record<string, WebGLUniformLocation>;
   let count = 0;
   let lastDelay = 0;
+  let moves = false;
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -238,6 +242,7 @@ export function createStipple(canvas: HTMLCanvasElement, scene: StippleScene, op
     const dots = buildDots(scene, width, height, spacing, dotSize);
     count = dots.count;
     lastDelay = dots.lastDelay;
+    moves = dots.moves;
     gl.bindBuffer(gl.ARRAY_BUFFER, floatBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, dots.floats, gl.STATIC_DRAW);
     attribute("aPos", 2, gl.FLOAT, false, 40, 0);
@@ -272,6 +277,7 @@ export function createStipple(canvas: HTMLCanvasElement, scene: StippleScene, op
     previous = now;
     time += Math.min(elapsed, 100) / 1000;
     draw();
+    if (!moves && time > lastDelay + GROW_SECONDS) pause();
   };
 
   const pause = () => {
