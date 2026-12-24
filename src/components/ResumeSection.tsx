@@ -29,8 +29,8 @@ const timelineData: TimelineItemProps[] = [
     location: "Mumbai, India",
     date: "Jun — Jul 2026",
     description: [
-      "Designed and built a production-grade evaluation pipeline for a large-scale AI retrieval service, testing embedding strategies and hybrid search architectures to improve matching accuracy on a real, high-volume support dataset.",
-      "Architected service-oriented LLM agent pipelines in LangChain and LangGraph, including a production three-stage flow (research, draft, edit) used to automate technical content generation end to end.",
+      "Built an evaluation pipeline for an AI ticket-resolution service using Azure AI Search and Azure OpenAI, testing embedding strategies and product pre-filtering on a real, high-volume support dataset to improve retrieval accuracy.",
+      "Architected RAG and LLM agent pipelines in LangChain and LangGraph, including a three-stage research, draft and edit flow with isolated, testable components.",
     ],
   },
   {
@@ -49,7 +49,8 @@ const timelineData: TimelineItemProps[] = [
     location: "Mumbai, India",
     date: "Jun — Aug 2025",
     description: [
-      "Conducted an end-to-end security assessment of a production web application against NIST CSF and ISO 27001, designing standardised audit checklists adopted across multiple client engagements.",
+      "Assessed a production web application against NIST CSF and ISO 27001 controls to identify compliance gaps.",
+      "Designed standardized NIST CSF and ISO 27001 audit checklists adopted across multiple client engagements.",
     ],
   },
   {
@@ -59,8 +60,8 @@ const timelineData: TimelineItemProps[] = [
     date: "Expected May 2028",
     description: [],
     meta: [
-      "CGPA 8.47 / 10",
-      "Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks, Distributed Systems",
+      "CGPA 8.42 / 10",
+      "Coursework: Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Distributed Systems, Machine Learning, Deep Learning, CUDA",
     ],
   },
 ];

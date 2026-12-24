@@ -23,6 +23,13 @@ export function ThemeToggle() {
 
   const isDark = mounted && resolvedTheme === "dark";
 
+  /* Browser address bar matches the page. */
+  React.useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", isDark ? "#0a0a0b" : "#ffffff");
+  }, [isDark]);
+
   const sweeping = React.useRef(false);
 
   /* A soft gradient sweeps from the current theme's colour to the next one's

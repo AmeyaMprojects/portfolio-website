@@ -73,6 +73,15 @@
     --destructive-foreground: 0 0% 100%;
     --success: 135 59% 41%; /* systemGreen */
 
+    /* The gulmohar's colours, for the dotted project drawings. */
+    --petal-1: #d2413f;
+    --petal-2: #e8653f;
+    --petal-3: #b83246;
+    --petal-4: #f0915a;
+    --petal-heart: #ffe3b0;
+    --leaf-1: #3f7f78;
+    --leaf-2: #6fa394;
+
     /* --- Lines ----------------------------------------------------------
        Hairlines, not borders. Apple separators are near-invisible. */
     --border: 240 10% 90%;
@@ -140,6 +149,15 @@
     --destructive: 3 100% 65%;
     --destructive-foreground: 0 0% 100%;
     --success: 135 60% 52%;
+
+    /* The gulmohar's colours, for the dotted project drawings. */
+    --petal-1: #b8425a;
+    --petal-2: #cf6156;
+    --petal-3: #8f3560;
+    --petal-4: #d98a66;
+    --petal-heart: #ffd68c;
+    --leaf-1: #5279a4;
+    --leaf-2: #3f6796;
 
     --border: 240 5% 18%;
     --input: 240 5% 20%;

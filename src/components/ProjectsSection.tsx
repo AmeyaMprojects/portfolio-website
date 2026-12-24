@@ -5,6 +5,7 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/apple/Reveal";
+import { CardSwitchArt, ClubMcpArt, ScreenerArt } from "@/components/ProjectArt";
 import { Section } from "@/components/apple/Section";
 import { SurfaceCard } from "@/components/apple/SurfaceCard";
 import { gulmohar } from "@/components/stipple/gulmohar";
@@ -15,7 +16,8 @@ interface ProjectProps {
   /** About 110 characters, so three cards fit on one screen. */
   description: string;
   technologies: string[];
-  imageUrl?: string;
+  /** A dotted drawing in the gulmohar's colours, not a screenshot. */
+  Art: React.ComponentType;
   githubLink: string;
   liveDemoLink?: string;
 }
@@ -26,26 +28,25 @@ const projects: ProjectProps[] = [
     description:
       "A six-service card payments network. 0 double charges under 500 retries, p99 under 550 ms at 100 req/s.",
     technologies: ["Java", "Go", "Kafka", "PostgreSQL", "Redis", "Docker"],
-    imageUrl: "/cardswitch-architecture.svg",
+    Art: CardSwitchArt,
     githubLink: "https://github.com/AmeyaMprojects/cardswitch",
+  },
+  {
+    title: "Club MCP",
+    description:
+      "Lets an AI assistant answer a campus club’s questions from four apps. If one is down, the rest still answer.",
+    technologies: ["Python", "MCP SDK", "REST APIs", "OAuth 2.0", "pytest"],
+    Art: ClubMcpArt,
+    githubLink: "https://github.com/AmeyaMprojects/club-mcp",
   },
   {
     title: "Multi-Market Quantitative Screening Engine",
     description:
       "Screens markets on many factors, with a risk model that adapts to volatility. REST API and CLI.",
     technologies: ["Python", "FastAPI", "REST APIs", "AWS"],
-    imageUrl: "/swing-screener.jpg",
+    Art: ScreenerArt,
     githubLink: "https://github.com/AmeyaMprojects/swing-screener",
     liveDemoLink: "https://s501e59h91.execute-api.ap-south-1.amazonaws.com",
-  },
-  {
-    title: "NBA Trade Machine",
-    description:
-      "Checks NBA trades across 403 players against salary and apron rules. Still plays when the API is down.",
-    technologies: ["JavaScript", "Node.js / Express", "MongoDB", "Python"],
-    imageUrl: "/nba-trade-machine.jpg",
-    githubLink: "https://github.com/AmeyaMprojects/Nba-Contract-Analyzer",
-    liveDemoLink: "https://nba-contract-analyzer.vercel.app/game.html",
   },
 ];
 
@@ -53,7 +54,7 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
   title,
   description,
   technologies,
-  imageUrl,
+  Art,
   githubLink,
   liveDemoLink,
   index,
@@ -64,19 +65,9 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
     className="w-[min(20rem,82vw)] shrink-0 snap-center lg:w-auto"
   >
     <SurfaceCard interactive className="flex h-full flex-col overflow-hidden">
-      {/* Not every project has a screenshot worth showing. A card without one
-          closes up rather than reserving an empty grey box. */}
-      {imageUrl && (
-        <div className="h-[clamp(6.5rem,19svh,15rem)] shrink-0 overflow-hidden border-b border-border/70 bg-secondary">
-          <img
-            src={imageUrl}
-            alt={`${title} interface`}
-            loading="lazy"
-            fetchPriority="low"
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
-      )}
+      <div className="h-[clamp(7.5rem,19svh,12rem)] shrink-0 px-4 pt-4">
+        <Art />
+      </div>
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="type-headline text-balance text-foreground">{title}</h3>
@@ -121,7 +112,7 @@ const ProjectsSection = () => {
     <Section
       id="projects"
       title="Things I’ve built"
-      description="Payments, market screening, and a trade game, built end to end."
+      description="Payments, an AI assistant server, and market screening, built end to end."
       className="min-h-[100svh] pb-12 pt-[max(8rem,14svh)] sm:pb-12 sm:pt-[max(8rem,14svh)]"
       backdrop={
         <div className="pointer-events-none absolute inset-0" data-glass-skip="">
