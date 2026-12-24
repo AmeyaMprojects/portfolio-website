@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ResumeSection from "@/components/ResumeSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import SkillsSection from "@/components/SkillsSection";
 import ContactSection from "@/components/ContactSection";
 import { StackSections } from "@/components/ScrollTransitions";
 
@@ -26,7 +25,6 @@ const Index = () => {
           <HeroSection />
           <ResumeSection />
           <ProjectsSection />
-          <SkillsSection />
           <ContactSection />
         </StackSections>
       </main>

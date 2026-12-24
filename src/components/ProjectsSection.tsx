@@ -2,17 +2,19 @@
 
 import React from "react";
 import { ArrowUpRight, Github } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/apple/Reveal";
 import { Section } from "@/components/apple/Section";
 import { SurfaceCard } from "@/components/apple/SurfaceCard";
+import { gulmohar } from "@/components/stipple/gulmohar";
+import { StipplePicture } from "@/components/stipple/StipplePicture";
 
 interface ProjectProps {
   title: string;
+  /** About 110 characters, so three cards fit on one screen. */
   description: string;
   technologies: string[];
-  /** Hard numbers, pulled out of the prose so a skim still catches them. */
-  highlights?: string[];
   imageUrl?: string;
   githubLink: string;
   liveDemoLink?: string;
@@ -22,20 +24,15 @@ const projects: ProjectProps[] = [
   {
     title: "CardSwitch",
     description:
-      "A six-service card payments network with BIN routing, retries, circuit breaking, and automatic reversals when an issuer fails. Idempotent charging over a double-entry ledger, AES-GCM tokenized card numbers, and Kafka settlement reconciled to the cent.",
+      "A six-service card payments network. 0 double charges under 500 retries, p99 under 550 ms at 100 req/s.",
     technologies: ["Java", "Go", "Kafka", "PostgreSQL", "Redis", "Docker"],
-    highlights: [
-      "0 double charges under 500 retries",
-      "p99 < 550 ms at 100 req/s",
-      "6 services, chaos-tested",
-    ],
     imageUrl: "/cardswitch-architecture.svg",
     githubLink: "https://github.com/AmeyaMprojects/cardswitch",
   },
   {
     title: "Multi-Market Quantitative Screening Engine",
     description:
-      "A modular backend service that decouples data ingestion, computation, and presentation, so each stage of the screening pipeline scales and configures independently. One core engine is exposed through two access patterns — a REST API on AWS and a CLI — and a rules-and-scoring engine evaluates multi-factor signals against an adaptive, volatility-anchored risk model instead of static thresholds.",
+      "Screens markets on many factors, with a risk model that adapts to volatility. REST API and CLI.",
     technologies: ["Python", "FastAPI", "REST APIs", "AWS"],
     imageUrl: "/swing-screener.jpg",
     githubLink: "https://github.com/AmeyaMprojects/swing-screener",
@@ -44,7 +41,7 @@ const projects: ProjectProps[] = [
   {
     title: "NBA Trade Machine",
     description:
-      "A full-stack trade validator and game over a 403-player dataset: a client-side rules engine plus an Express/MongoDB REST API, fault-tolerant by degrading to full local play when the API is down. Validation — salary-matching bands, apron restrictions — is written as pure, environment-agnostic functions shared verbatim between browser and server, so business rules have a single source of truth.",
+      "Checks NBA trades across 403 players against salary and apron rules. Still plays when the API is down.",
     technologies: ["JavaScript", "Node.js / Express", "MongoDB", "Python"],
     imageUrl: "/nba-trade-machine.jpg",
     githubLink: "https://github.com/AmeyaMprojects/Nba-Contract-Analyzer",
@@ -56,18 +53,21 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
   title,
   description,
   technologies,
-  highlights,
   imageUrl,
   githubLink,
   liveDemoLink,
   index,
 }) => (
-  <Reveal delay={index * 0.06} className="h-full">
+  <Reveal
+    as="li"
+    delay={index * 0.06}
+    className="w-[min(20rem,82vw)] shrink-0 snap-center lg:w-auto"
+  >
     <SurfaceCard interactive className="flex h-full flex-col overflow-hidden">
       {/* Not every project has a screenshot worth showing. A card without one
           closes up rather than reserving an empty grey box. */}
       {imageUrl && (
-        <div className="aspect-[16/10] overflow-hidden border-b border-border/70 bg-secondary">
+        <div className="h-[clamp(6.5rem,19svh,15rem)] shrink-0 overflow-hidden border-b border-border/70 bg-secondary">
           <img
             src={imageUrl}
             alt={`${title} interface`}
@@ -77,27 +77,15 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
         </div>
       )}
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5">
         <h3 className="type-headline text-balance text-foreground">{title}</h3>
-        {highlights && (
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {highlights.map((item) => (
-              <li
-                key={item}
-                className="rounded-full bg-blue/10 type-caption px-3 py-1 text-blue"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="type-body mt-3 flex-1 text-muted-foreground">{description}</p>
+        <p className="type-body mt-2 flex-1 text-muted-foreground">{description}</p>
 
         {/* Technologies are metadata, not actions — they read as quiet text
             rather than as a row of tappable-looking chips. */}
-        <ul className="type-caption mt-5 flex flex-wrap gap-x-4 gap-y-2 text-subtle">{technologies.map((tech) => (<li key={tech}>{tech}</li>))}</ul>
+        <ul className="type-caption mt-4 flex flex-wrap gap-x-4 gap-y-1 text-subtle">{technologies.map((tech) => (<li key={tech}>{tech}</li>))}</ul>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {liveDemoLink && (
             <Button asChild size="sm">
               <a href={liveDemoLink} target="_blank" rel="noopener noreferrer">
@@ -118,18 +106,37 @@ const ProjectCard: React.FC<ProjectProps & { index: number }> = ({
   </Reveal>
 );
 
+/**
+ * One screen, like the hero and the footer. Three cards sit side by side where
+ * they fit; on narrower screens they swipe sideways, so the section stays one
+ * screen tall. A gulmohar grows in the left margin and arches over the top.
+ */
 const ProjectsSection = () => {
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+
   return (
     <Section
       id="projects"
       title="Things I’ve built"
-      description="Payment rails, backend services, and full-stack apps, built end to end — from the ledger to the interface."
+      description="Payments, market screening, and a trade game, built end to end."
+      className="min-h-[100svh] pb-12 pt-[max(8rem,14svh)] sm:pb-12 sm:pt-[max(8rem,14svh)]"
+      backdrop={
+        <div className="pointer-events-none absolute inset-0" data-glass-skip="">
+          <StipplePicture
+            scene={gulmohar}
+            night={mounted && resolvedTheme === "dark"}
+            className="absolute inset-0 h-full w-full"
+          />
+        </div>
+      }
     >
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="-mx-6 -mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
         {projects.map((project, index) => (
           <ProjectCard key={project.title} {...project} index={index} />
         ))}
-      </div>
+      </ul>
     </Section>
   );
 };
