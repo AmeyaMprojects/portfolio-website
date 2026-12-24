@@ -6,8 +6,8 @@ import { createStipple, type Stipple, type StippleScene } from "./engine";
 interface StipplePictureProps {
   scene: StippleScene;
   night: boolean;
-  /** Describes the finished picture. */
-  label: string;
+  /** Describes the finished picture. Leave out when it is only decoration. */
+  label?: string;
   /** Must give the element a height. */
   className?: string;
 }
@@ -86,5 +86,13 @@ export function StipplePicture({ scene, night, label, className }: StipplePictur
 
   React.useEffect(() => stippleRef.current?.setNight(night), [night]);
 
-  return <canvas ref={canvasRef} role="img" aria-label={label} className={className} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={className}
+    />
+  );
 }

@@ -3479,6 +3479,10 @@ function createEngine(): GlassEngine | null {
   })
   new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
+  // A page colour that fades to its new theme was read part-way: read it again once it settles.
+  document.addEventListener('transitionend', (e) => {
+    if (e.propertyName === 'background-color' && e.target instanceof Element && e.target.querySelector('[data-glass-host]')) invalidateAll()
+  })
   // A radial bend scales with the viewport.
   window.addEventListener('resize', invalidateAll, { passive: true })
   glCanvas.addEventListener('webglcontextlost', () => {

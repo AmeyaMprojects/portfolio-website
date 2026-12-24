@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/apple/Reveal";
 import { Section } from "@/components/apple/Section";
-import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { spring, staggerContainer, revealVariants, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -159,9 +158,7 @@ const SkillsSection = () => {
       id="skills"
       title="What I work with"
       description="The languages, infrastructure, and fundamentals I build on."
-      className="relative isolate overflow-hidden"
     >
-      <GlassBackdrop variant="a" />
       <div className="grid grid-flow-row-dense grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
         {groups.map(({ title, skills, layout, span }, index) => (
           <Reveal

@@ -2,8 +2,11 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useTheme } from "next-themes";
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { monsoonSky } from "@/components/stipple/monsoon-sky";
+import { StipplePicture } from "@/components/stipple/StipplePicture";
 import { reveal } from "@/lib/motion";
 import { scrollToSection } from "@/lib/sections";
 import { RESUME_FILE, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
@@ -21,12 +24,14 @@ const socials = [
 /**
  * Hero.
  *
- * One idea, stated large, over a still field of soft colour. Nothing behind
- * it moves: the field is there for the glass buttons to bend, not to be
- * watched. Everything else is type.
+ * One idea, stated large, in a gap between clouds. The sky is drawn in the
+ * same dots as the Sea Link in the footer, and stays clear of the text.
  */
 const HeroSection = () => {
   const reduceMotion = useReducedMotion();
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
 
   const scrollTo = (id: string) => scrollToSection(id, !reduceMotion);
 
@@ -35,8 +40,12 @@ const HeroSection = () => {
       id="home"
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pb-24 pt-32"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="ambient-field" />
+      <div className="pointer-events-none absolute inset-0" data-glass-skip="">
+        <StipplePicture
+          scene={monsoonSky}
+          night={mounted && resolvedTheme === "dark"}
+          className="absolute inset-0 h-full w-full"
+        />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center text-center">

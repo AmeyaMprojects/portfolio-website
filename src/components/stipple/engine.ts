@@ -31,6 +31,8 @@ export interface StippleLayer {
   sway?: (x: number, y: number) => number;
   /** Carries the whole layer sideways, wrapping round the scene's edges. */
   drift?: { speed: number; anchor: number };
+  /** Eases the whole layer up to `range` px either way and back, about once a minute. */
+  float?: { range: number; phase: number };
 }
 
 /**
@@ -55,7 +57,7 @@ const MAX_CELLS = 300_000;
 const FRAME_MS = 1000 / 30;
 
 const VERTEX = `#version 300 es
-in vec2 aPos; in vec4 aDay; in vec4 aNight; in vec4 aInfo; in vec2 aDrift;
+in vec2 aPos; in vec4 aDay; in vec4 aNight; in vec4 aInfo; in vec4 aDrift;
 uniform vec2 uSize; uniform float uDpr, uTime, uReveal, uNight, uMargin;
 out vec3 vColor; out float vPx;
 void main() {
@@ -68,6 +70,7 @@ void main() {
     p.x += mod(aDrift.y + aDrift.x * uTime + uMargin, span) - uMargin - aDrift.y;
     p.y += sin(uTime * 0.9 + aDrift.y) * 0.8;
   }
+  p.x += sin(uTime * 0.1 + aDrift.w) * aDrift.z;
   float g = clamp((uReveal - delay) / ${GROW_SECONDS.toFixed(2)}, 0.0, 1.0);
   g = 1.0 - pow(1.0 - g, 3.0);
   vPx = size * g * uDpr;
@@ -114,7 +117,7 @@ export function noise2(x: number, y: number) {
 
 interface Dots {
   count: number;
-  floats: Float32Array; // x y | delay size sway seed | driftSpeed driftAnchor
+  floats: Float32Array; // x y | delay size sway seed | driftSpeed driftAnchor floatRange floatPhase
   colors: Uint8ClampedArray; // day rgba | night rgba
   lastDelay: number;
 }
@@ -136,11 +139,13 @@ function buildDots(scene: StippleScene, width: number, height: number, spacing: 
     const [ox, oy] = layer.offset ?? [0, 0];
     const speed = layer.drift?.speed ?? 0;
     const anchor = layer.drift?.anchor ?? 0;
+    const range = layer.float?.range ?? 0;
+    const phase = layer.float?.phase ?? 0;
 
     const add = (x: number, y: number, s: number, a: ArrayLike<number>, b: ArrayLike<number>, ai: number, bi: number, tint: number) => {
       const delay = layer.delay(x, y);
       if (delay > lastDelay) lastDelay = delay;
-      floats.push(x, y, delay, s, layer.sway?.(x, y) ?? 0, random(), speed, anchor);
+      floats.push(x, y, delay, s, layer.sway?.(x, y) ?? 0, random(), speed, anchor, range, phase);
       colors.push(a[ai] * tint, a[ai + 1] * tint, a[ai + 2] * tint, 255);
       colors.push(b[bi] * tint, b[bi + 1] * tint, b[bi + 2] * tint, 255);
     };
@@ -171,7 +176,7 @@ function buildDots(scene: StippleScene, width: number, height: number, spacing: 
   });
 
   return {
-    count: floats.length / 8,
+    count: floats.length / 10,
     floats: new Float32Array(floats),
     colors: new Uint8ClampedArray(colors),
     lastDelay,
@@ -235,9 +240,9 @@ export function createStipple(canvas: HTMLCanvasElement, scene: StippleScene, op
     lastDelay = dots.lastDelay;
     gl.bindBuffer(gl.ARRAY_BUFFER, floatBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, dots.floats, gl.STATIC_DRAW);
-    attribute("aPos", 2, gl.FLOAT, false, 32, 0);
-    attribute("aInfo", 4, gl.FLOAT, false, 32, 8);
-    attribute("aDrift", 2, gl.FLOAT, false, 32, 24);
+    attribute("aPos", 2, gl.FLOAT, false, 40, 0);
+    attribute("aInfo", 4, gl.FLOAT, false, 40, 8);
+    attribute("aDrift", 4, gl.FLOAT, false, 40, 24);
     gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, dots.colors, gl.STATIC_DRAW);
     attribute("aDay", 4, gl.UNSIGNED_BYTE, true, 8, 0);

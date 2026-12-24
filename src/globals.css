@@ -302,30 +302,6 @@
   }
 
   /* ==========================================================================
-     Ambient hero field
-     One slow, very low-contrast gradient. It has to sit far enough back that
-     it never competes with the headline.
-     ======================================================================== */
-
-  .ambient-field {
-    position: absolute;
-    inset: -20%;
-    pointer-events: none;
-    background:
-      radial-gradient(42% 38% at 22% 28%, hsl(211 100% 55% / 0.16), transparent 70%),
-      radial-gradient(38% 34% at 78% 22%, hsl(258 90% 62% / 0.13), transparent 70%),
-      radial-gradient(46% 42% at 60% 82%, hsl(190 90% 55% / 0.11), transparent 70%);
-    filter: blur(48px);
-  }
-
-  .dark .ambient-field {
-    background:
-      radial-gradient(42% 38% at 22% 28%, hsl(211 100% 55% / 0.22), transparent 70%),
-      radial-gradient(38% 34% at 78% 22%, hsl(258 90% 62% / 0.18), transparent 70%),
-      radial-gradient(46% 42% at 60% 82%, hsl(190 90% 55% / 0.14), transparent 70%);
-  }
-
-  /* ==========================================================================
      Press feedback
      Fires on pointer-down, not on click. Waiting for release feels dead.
      ======================================================================== */
@@ -382,10 +358,6 @@
   .material-edge {
     box-shadow: none;
     border-bottom: 1px solid hsl(var(--border));
-  }
-
-  .ambient-field {
-    opacity: 0.35;
   }
 }
 
