@@ -95,6 +95,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
+      data-haptic="medium"
       className="pressable-sm relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full text-foreground"
       aria-label={isDark ? "Switch to light appearance" : "Switch to dark appearance"}
     >

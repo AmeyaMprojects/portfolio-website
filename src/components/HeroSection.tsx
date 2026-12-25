@@ -130,7 +130,7 @@ const HeroSection = () => {
               it reads as a quieter, secondary control rather than a third
               equally-weighted call to action. */}
           <GlassButton asChild size="lg" icon={<Download />} iconPosition="start">
-            <a href={RESUME_FILE} download={RESUME_DOWNLOAD_NAME}>
+            <a href={RESUME_FILE} download={RESUME_DOWNLOAD_NAME} data-haptic="medium">
               Résumé
             </a>
           </GlassButton>

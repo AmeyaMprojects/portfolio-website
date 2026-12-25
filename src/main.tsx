@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { startHaptics } from "./lib/haptics";
 import "./globals.css";
 
 // The production build is prerendered (see scripts/prerender.mjs), so
@@ -14,3 +15,4 @@ import "./globals.css";
 // never runs client effects at all), so we don't attempt to reconcile
 // against it — createRoot replaces it with a clean client render instead.
 createRoot(document.getElementById("root")!).render(<App />);
+startHaptics();

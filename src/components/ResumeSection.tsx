@@ -158,7 +158,7 @@ const ResumeSection = () => {
 
       <Reveal delay={0.1} className="mt-12">
         <Button asChild size="lg" variant="secondary">
-          <a href={RESUME_FILE} download={RESUME_DOWNLOAD_NAME}>
+          <a href={RESUME_FILE} download={RESUME_DOWNLOAD_NAME} data-haptic="medium">
             <Download className="h-4 w-4" />
             Download résumé
           </a>
